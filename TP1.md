@@ -1,6 +1,6 @@
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  PREAT Thomas, Valcke Tristan, SABACEAG Denis
+Date de réalisation : 02/16/2025
 
 
 ## 1. Premier container
@@ -9,16 +9,25 @@ Date de réalisation : ....................................
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
+Lorsque nous exécutons la commande `docker run hello-world`, Docker cherche d'abord localement l'image hello-world. Ne la trouvant pas, il la télécharge depuis le Docker Hub. Ensuite, Docker crée un container à partir de cette image et lance un programme qui affiche un message explicatif sur le fonctionnement de Docker.
+
 ### 1.2.  Observer un container
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
-2. Quel est son nom ? 
-3. Quel est son état ? 
+e2c3d2f2b9c3 (hash aléatoire)
+2. Quel est son nom ?
+nostalgic_cori (nom également aléatoire)
+3. Quel est son état ?
+Exited
 4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
-5. Quelle commande le container a-t-il exécuté? 
+hello-world
+Oui, elle est téléchargée depuis le Docker Hub
+5. Quelle commande le container a-t-il exécuté?
+hello-world
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+Oui, les informations peuvent etre trouvée dans "Containers/Apps"
 
 ### 1.3. Les images 
 
