@@ -15,17 +15,29 @@ Lorsque nous exécutons la commande `docker run hello-world`, Docker cherche d'a
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
-1. Quel est son identifiant ? - e2c3d2f2b9c3 (hash aléatoire)
+1. Quel est son identifiant ?
 
-2. Quel est son nom ? - nostalgic_cori (nom également aléatoire)
+e2c3d2f2b9c3 (hash aléatoire)
 
-3. Quel est son état ? - Exited
+2. Quel est son nom ?
 
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait? - hello-world. Oui, elle est téléchargée depuis le Docker Hub
+nostalgic_cori (nom également aléatoire)
 
-5. Quelle commande le container a-t-il exécuté? - hello-world
+3. Quel est son état ?
 
-6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique ? - Oui, les informations peuvent etre trouvée dans "Containers/Apps"
+Exited
+
+4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?
+
+hello-world. Oui, elle est téléchargée depuis le Docker Hub
+
+5. Quelle commande le container a-t-il exécuté?
+
+hello-world
+
+6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique ?
+
+Oui, les informations peuvent etre trouvée dans "Containers/Apps"
 
 ### 1.3. Les images 
 
