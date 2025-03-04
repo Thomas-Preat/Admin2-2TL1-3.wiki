@@ -1,5 +1,5 @@
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  PREAT Thomas, Valcke Tristan, SABACEAG Denis
+Date de réalisation : 04/03/2025
 ## 
 ## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
 
