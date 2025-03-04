@@ -37,4 +37,9 @@ Puis on redémarre le service ssh ```sudo sytemctl restart ssh```
 
 ## 3.  Prise en main du VPS
 
-Indiquez sur quel VPS un site web a été déployé. 
+Site déployé sur le VPS de Tristan
+
+![image](https://github.com/user-attachments/assets/d20862fa-ada0-41b8-bec7-4e0c98001e54)
+
+![image](https://github.com/user-attachments/assets/ae55a0ee-5f00-424c-8aff-a2567304c8ff)
+
