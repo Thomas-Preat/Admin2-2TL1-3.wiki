@@ -57,21 +57,40 @@ L'interface grahique présente les memes informations, un peu plus visuellement.
 ## 2.1. Interagir avec un container
 
 ### 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+
+Le ```i``` nous permet de garder l'entrée standard pour envoyer des commandes. Le ```t``` va allouer un terminal
+
 ### 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
+
+La commande ici est ```Bash```, ça va lancer un shelle interactif dans le conteneur Ubuntu. Cela permet d'exécuter les commandes comme sur une vraie machine
+
 ### 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
+
+Le processus ```Bash``` à le PID 1 car c'est le premier processus lancé. Nous avons aussi le processus ```ps aux``` que nous avons utiliser pour voir la liste des processus. Son PID est 8
+
 ### 4. Avec quel utilisateur êtes-vous loggé? 
+
+root
+
 ### 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+
+Oui il y a accès, le fichier du résolveur se trouve dans /etc/resolv.conf. Le DNS utilisé est ```192.168.252.2```
 
 ## 2.2. Inspecter un container
 
 
 ### 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
+
+En tapant ```ip a``` dans le container, nous pouvons voir que l'ip est ```172.17.0.2``` et elle est sur l'eth0
+
 ### 2.  Votre container a-t'il des **ports** ouverts?  
+
+Il n'y a rien, que ce soit en regardant depuis l'intérieur avec ```netstat``` ou de l'extérieur avec ```docker port```
+
+![image](https://github.com/user-attachments/assets/bcb57ba0-7e6e-41cf-90c4-effb566dbf9a)
 
 
 ## 2.3. Faire tourner un service dans un container
-
-
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
 
