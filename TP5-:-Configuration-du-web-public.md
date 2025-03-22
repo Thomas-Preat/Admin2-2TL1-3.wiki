@@ -105,6 +105,9 @@ Pour vérifier que cela fonctionne bien, on teste le site sur une page web. Au d
 
 On a démarré les services avec ```docker compose up``` puis, on peut vérifier les logs directement dans la console
 
+![image](https://github.com/user-attachments/assets/442fcd2f-4b92-4040-bb44-58ebde2cf3da)
+
+
 ![image](https://github.com/user-attachments/assets/2006928c-c621-49fb-9491-a9d3fde4e800)
 
 
