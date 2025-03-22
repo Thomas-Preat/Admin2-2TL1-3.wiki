@@ -61,4 +61,4 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
-Si vous avez réalisé l'obtention d'un certificat wildcard, docume
+Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la procédure et prouvez qu'elle fonctionne sur votre domaine (par ex. via des screenshots). 
