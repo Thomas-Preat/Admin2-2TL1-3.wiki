@@ -1,5 +1,5 @@
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  PREAT Thomas, Valcke Tristan, SABACEAG Denis
+Date de réalisation : 22-03-2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
