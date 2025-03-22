@@ -93,6 +93,7 @@ blog    IN CNAME www
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
+on a fait un ```dig```
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
