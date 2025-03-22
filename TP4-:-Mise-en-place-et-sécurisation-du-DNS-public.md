@@ -95,21 +95,68 @@ Faites le bilan de la validation :
 - Quelles commandes avez-vous utilisées? 
 on a fait un ```dig```
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+![image](https://github.com/user-attachments/assets/f4d11470-57ea-48b8-8cae-fb46af094dc6)
+
+* Le serveur répond sans erreur - ```status : NOERROR```
+* Le serveur est autoritaire pour ```l1-3.ephec-ti.be```, flag ```aa```
+* Pas d'enregistrement A trouvés - ```ANSWER: 0```
+* La récursion est désactivée
+
+Le serveur DNS fonctionne bien et est bien configuré
+
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
+Les logs sont accessibles via ```docker logs dns```, ils sont redirigés vers le stdout
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+
+```bash
+FROM ubuntu/bind9          #Image de base utilisée
+
+COPY configFile/named.conf /etc/bind/named.conf      # copie named.conf
+COPY configFile/l1-3.zone /etc/bind/zone/l1-3.zone          # on copie le fichier de zone
+
+RUN apt-get update && apt-get -y install nano          #maj des paquets dsipo
+RUN chown -R bind:bind /etc/bind/zone && chmod -R 770 /etc/bind/zone          # donner droits d'écriture
+
+CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]          # commande par défault quand le conteneur est démarré
+```
 - Comment avez-vous validé votre image ? 
+Nous l'avons validé avec Zonemaster
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
+```bash
+l1-3  IN NS ns.l1-3.ephec-ti.be.
+ns.l1-3 IN A 54.36.183.216
+```
 - Montrez via des screenshots que la délégation fonctionne.  
-
+![image](https://github.com/user-attachments/assets/f4d11470-57ea-48b8-8cae-fb46af094dc6)
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+ 
+![image](https://github.com/user-attachments/assets/d60b5311-98e2-4f4f-9aaa-3f1acb758632)
+
 - Expliquez avec vos mots ce que signifie chaque test
+
+* **Cohérence** : vérifie si les infos DNSsont synchronisées
+* **Système** : vérifie que leserveur DNS fonctionne correctement et qu’il est bien configuré
+* **Basique** : teste les réponses de base du DNS - ex: véridier que le nom de domaine répond
+* **Adresse** : regarde si votre domaine pointe bien vers une adresse IP correcte
+* **Connectivité** : vérifie si les serveurs DNS sont joignables depuis l’extérieur
+* **DNSSEC** : teste la sécurité DNS (DNSSEC)
+* **Délégation** : vérifie si la délégation du domaine aux serveurs DNS est correcte
+* **Serveur de nom** : Analyse si le serveur dns répond bien
+* **Syntaxe** : Vérifie les enregistrements DNS
+* **Zone** : vérifie la configuration générale du fichier zone 
+
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+
+La configuration globale semble assez correctemais il reste des points à améliorer. Les noms de serveurs répondent bien et la cohérence de la zone est bonne. 
+Des avertissementys apparaissent sur la connectivité et la délégation DNSSEC, ce qui peut potentiellement impacter la sécurité et la fiabilité.
 
 ## 1.5. Pour aller plus loin [facultatif]
 
