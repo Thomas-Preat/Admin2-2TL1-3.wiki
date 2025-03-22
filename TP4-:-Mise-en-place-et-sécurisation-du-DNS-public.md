@@ -51,6 +51,45 @@ Non car OVH s'en occupe déjà
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+[named.conf](https://github.com/Thomas-Preat/Admin2-2TL1-3/blob/main/dns/configFile/named.conf)
+```bash
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l1-3.ephec-ti.be." {
+  type master;
+  file "/etc/bind/zone/l1-3.zone";
+  allow-transfer {
+        none;
+        };
+  inline-signing yes;
+  dnssec-policy default;
+};
+```
+
+[l1-3.zone](https://github.com/Thomas-Preat/Admin2-2TL1-3/blob/main/dns/configFile/l1-3.zone)
+```bash
+$ORIGIN l1-3.ephec-ti.be.
+$TTL 3600
+@       IN SOA  ns.l1-3.ephec-ti.be. hostmaster.l1-3.ephec-ti.be. (
+        2025032001 ; Serial
+        3600       ; Refresh
+        1800       ; Retry
+        604800     ; Expire
+        86400      ; Minimum TTL
+)
+@       IN NS   ns.l1-3.ephec-ti.be.
+ns      IN A    54.36.183.216
+www     IN A    54.36.183.216
+blog    IN CNAME www
+```
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
