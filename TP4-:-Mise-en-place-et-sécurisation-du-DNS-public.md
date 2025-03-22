@@ -27,7 +27,7 @@ Le déploiement est effectué avec Docker et ```compose.yml```, tandis que la co
 
 ### Nom de domaine 
 ```l1-3.ephec-ti.be```
-/
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
@@ -39,8 +39,15 @@ Le serveur Bind répond aux requêtes DNS, mais aucune configuration de zone n'e
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+* Désactivation de la récursion et de la mise en cache
+* Autorisation des requêtes DNS depuis n'importe quelle source pour accepter les requêtes provenant de tout internet
+* Configuration du serveur en tant que serveur principal de la zone.
+* Désactivation du transfert de zone, car il n'y a pas de serveur secondaire.
+
 - Pourquoi interdit-on la récursion ? 
+C'est une mesure de sécurité, ça empêche que le serveur soit utilisé comme résolveur public
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
+Non car OVH s'en occupe déjà
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
