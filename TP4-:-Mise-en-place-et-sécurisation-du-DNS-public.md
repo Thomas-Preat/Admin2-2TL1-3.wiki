@@ -17,19 +17,25 @@ Dans le user que nous utilisons, le user 'shared', nous avons un dossier ```dns`
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
-Le repo sera composé du dossier ```dns```, qi aura la même structure que dans le vps
+Le repo sera composé du dossier ```dns```, qui aura la même structure que dans le vps
 
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
 
-/ 
+Le déploiement est effectué avec Docker et ```compose.yml```, tandis que la configuration du service DNS est gérée via ```named.conf``` et les fichiers de zone
+
+### Nom de domaine 
+```l1-3.ephec-ti.be```
+/
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+
+Le serveur Bind répond aux requêtes DNS, mais aucune configuration de zone n'est définie. Il fonctionne de manière basique, sans règles de sécurité ou configurations particulières.
+
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
