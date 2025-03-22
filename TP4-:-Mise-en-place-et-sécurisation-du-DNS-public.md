@@ -12,9 +12,12 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 Quelle sera votre hiérarchie de répertoires?  
 
+Dans le user que nous utilisons, le user 'shared', nous avons un dossier ```dns```. Le dossier contient le ```Dockerfile```, le ```compose.yml``` et un dossier ```configFile``` qui sera lui-même composé des fichiers ```l1-3.zone``` et de ```named.conf```
 **Votre repository Github et son Wiki**
 
 Quelle structure allez-vous donner au repository et au wiki ?  
+
+Le repo sera composé du dossier ```dns```, qi aura la même structure que dans le vps
 
 **Méthode de configuration**
 
