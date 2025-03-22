@@ -65,6 +65,47 @@ Côté journalisation, un format de logs personnalisé est défini. Chaque entr�
 # 2. Site web dynamique
 
 - Documentez la mise en oeuvre de votre site web dynamique.  
+Tout d'abord, ona mis en place la db en installant mariadb-client et en y ajoutant la table product. Ensuite on a écrit le fichier ```php```, le ```compose.yml```. 
+**fichier compose.yml**
+```bash
+services:
+  web:
+    image: nginx:stable
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./conf/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./html:/var/www/html:ro
+    container_name: web
+
+  php:
+    build: php
+    volumes:
+      - ./html/www:/var/www/html/www
+    container_name: php
+
+  mariadb:
+    image: mariadb:11.1
+    volumes:
+      - ./db/sql:/docker-entrypoint-initdb.d/
+
+    environment:
+      - MARIADB_ROOT_PASSWORD=mypass
+    container_name: mariadb
+```
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
-- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
+Pour vérifier que cela fonctionne bien, on teste le site sur une page web. Au début ca ne fonctionnait pas, nous avions un problème avec la db. Après une longue réfléxion pour avons vu qu'il fallait en fait redémarrer la db après chaque changement sinon elle ne les prenaient pas en compte. Une fois le redémarrage du container effectué ca a fonctionné
+
+- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu.
+
+![image](https://github.com/user-attachments/assets/b090e6d9-e684-4cfb-887f-bb4ca6c11671)
+ 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+
+On a démarré les services avec ```docker compose up``` puis, on peut vérifier les logs directement dans la console
+
+![image](https://github.com/user-attachments/assets/2006928c-c621-49fb-9491-a9d3fde4e800)
+
+
+**Certaines parties du rapport on été réécrites avec chatGPT**
