@@ -5,9 +5,17 @@ Date de réalisation : ....................
 
 Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
 
-Tout d'abord pour la configuration du serveur, sous les conseils de PA, nous avons modifier le fichier jail.local de fail2ban pour ( dans la partie sshd ) mettre 'systemd'dans backend, ce qui permet de faire fonctionner le systeme correctement après l'avoir lancé avec sudo systemctl start fail2ban
+Tout d'abord pour la configuration du serveur, sous les conseils de PA, nous avons modifier le fichier jail.local de fail2ban pour ( dans la partie sshd ) mettre ```systemd```dans backend, ce qui permet de faire fonctionner le systeme correctement après l'avoir lancé avec ```sudo systemctl start fail2ban```
 
 ![image](https://github.com/user-attachments/assets/483e57e2-c8cf-4ea9-b132-36e9d6dc5814)
+
+![image](https://github.com/user-attachments/assets/40f9e500-a892-4e18-bbdc-a920a90d42f8)
+
+Ensuite nous avons fait un rapide check du tp3 pour vérifier que tout était bien mis en place.
+
+Pour continuer nous avons rechercher les éventuelles mises à jour à faire et tout était déjà à jour.
+
+Pour finir nous avons changé l'image de nginx que nous utilisions car nous avions mis latest. Nous l'avons changée pour ```stable```
 
 
 # 3. Sécurisation des données
