@@ -25,6 +25,12 @@ Pour finir nous avons changé l'image de nginx que nous utilisions car nous avio
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
+Nous avons modifié le fichier ```compose.yml``` . Nginx est maintenant uniquement dans ```dmz_net``` et ne peut donc pas parler avec la db directement. Php est dans les réseaux ```dmz_net``` et ```db_net``` il peut donc communiquer avec nginx et la db. Quand à la db, elle est dans ```db_net``` et n'est accessible que par php.
+
+On lance les maj avec ```docker compose down``` puis ```docker compose up```
+
+Pour tester la connectivité on a ping ```docker exec -it nginx ping php``` ,```docker exec -it php ping db``` ,```docker exec -it nginx ping db```. Les deux premiers fonctionnent mais le 3eme le vois pas db donc ```unreachable```
+
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 - Documentez les modifications effectuées
