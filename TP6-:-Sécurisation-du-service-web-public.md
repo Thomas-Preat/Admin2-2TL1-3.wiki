@@ -15,7 +15,7 @@ Ensuite nous avons fait un rapide check du tp3 pour vérifier que tout était bi
 
 Pour continuer nous avons rechercher les éventuelles mises à jour à faire et tout était déjà à jour.
 
-Pour finir nous avons changé l'image de nginx que nous utilisions car nous avions mis latest. Nous l'avons changée pour ```stable```
+Pour finir nous avons changé l'image de nginx que nous utilisions car nous avions mis latest. Nous l'avons changée pour ```stable``` dans le ```compose.yml```.
 
 
 # 3. Sécurisation des données
