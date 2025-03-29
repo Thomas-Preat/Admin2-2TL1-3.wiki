@@ -221,9 +221,33 @@ Il faut se rendre dans le container dns avec la commande ```docker exec -it dns 
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
 
+* Avec l'outil en ligne dnssec-analyser, nous observons que tous les champs dnssec sont ok, à l'exeption du RR DS de la zone parente, ce qui est normal comme expliqué dans la partie zonemaster du rapport
+
+![image](https://github.com/user-attachments/assets/c0c716ae-4d64-400e-9561-d7db10b1e85b)
+
+* On vérifie si le RR est signé pour www avec un ```dig```
+
+![image](https://github.com/user-attachments/assets/d022d4a9-e27c-4ba8-ae34-a774034c5b1b)
+
+* Le 3eme outil est delv 
+Delv nous renvoie pour l'instant un problème de chaine de confiance mais il y a la même erreur avec google.com. Nous cherchons actuellement une solution
+
+![image](https://github.com/user-attachments/assets/ee0b385e-ad8c-41fa-9bec-f33d42778e30)
+
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+
+Pour contrôler si un résolveur BIND effectue une validation DNSSEC, l'instruction principale à utiliser est **`dnssec-validation`**. Cette instruction permet de définir si le résolveur doit activer ou non la validation DNSSEC. Les options disponibles sont :
+
+- **`dnssec-validation auto`** : Activation automatique de la validation DNSSEC avec une liste de clés racine préconfigurées.
+- **`dnssec-validation yes`** : Validation DNSSEC forcée pour toutes les réponses.
+- **`dnssec-validation no`** : Désactivation de la validation DNSSEC.
+
+En complément, l'instruction **`trust-anchor`** permet de spécifier des ancres de confiance pour la validation DNSSEC.
+
+> Cette dernière partie a été rédigée par ChatGPT.
 
 # Pour aller plus loin (facultatif)
 
