@@ -93,14 +93,17 @@ blog    IN CNAME www
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
-on a fait un ```dig```
+Pour valider, nous avons fait un ```dig @54.36.183.216 l1-3.ephec-ti.be NS``` depuis une machine extérieure. ici depuis l'ordinateur de Tristan en installant WSL
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
-![image](https://github.com/user-attachments/assets/f4d11470-57ea-48b8-8cae-fb46af094dc6)
+
+![delegation2](https://github.com/user-attachments/assets/12c473d4-4fe5-40e1-9d4a-5f8895ace8b4)
 
 * Le serveur répond sans erreur - ```status : NOERROR```
 * Le serveur est autoritaire pour ```l1-3.ephec-ti.be```, flag ```aa```
-* Pas d'enregistrement A trouvés - ```ANSWER: 0```
-* La récursion est désactivée
+* Un enregistrement NS est trouvé : ```l1-3.ephec-ti.be. IN NS ns.l1-3.ephec-ti.be.```
+* L'enregistrement A pour ```ns.l1-3.ephec-ti.be``` pointe vers ```54.36.183.216```
+* La récursion est désactivée (avertissement : ```recursion requested but not available```)
+
 
 Le serveur DNS fonctionne bien et est bien configuré
 
