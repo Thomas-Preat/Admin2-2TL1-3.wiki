@@ -157,7 +157,7 @@ Ici, l'avertissement signifie que nous n'avons pas d'enregistrement inverse dns 
 
 ![image](https://github.com/user-attachments/assets/ff5ea856-7c8a-409d-ad7d-234601661a04)
 
-le problème est que toutes les adresses IPv4 des serveurs faisant autorité se trouvent dans le même AS (16276) et toutes les adresses IPv4 des serveurs de noms sont annoncées dans le même préfixe IPv4. La solution serait de répartie les serveurs de noms sur différents préfixes IPv4
+le problème est que toutes les adresses IPv4 des serveurs faisant autorité se trouvent dans le même AS (16276) et toutes les adresses IPv4 des serveurs de noms sont annoncées dans le même préfixe IPv4. La solution serait de répartir les serveurs de noms sur différents préfixes IPv4
 
 * **DNSSEC** : teste la sécurité DNS (DNSSEC)
 
@@ -169,11 +169,11 @@ La solution serait d'ajouter un enregistrement DS dans la zone parente qui corre
 
 ![image](https://github.com/user-attachments/assets/2b009b42-e404-488f-bb29-deb057b65fba)
 
-Le problème est que le nombre de serveurs de noms dans lma config de zone ne respecte pas le minimum requis, il faudrait au moins deux serveurs de noms mais ici pour les tp nous n'en avons qu'un
+Le problème est que le nombre de serveurs de noms dans la config de zone ne respecte pas le minimum requis, il faudrait au moins deux serveurs de noms mais ici pour les tp nous n'en avons qu'un
 
 * **Serveur de nom** : Analyse si le serveur dns répond bien
 
-Le serveur DNS révèle la version de son logiciel dans ses réponses DNS, il faut modifier le configuration dans le serveur dns pour y ajouter ```version "not currently available";``` . Une fois la commande effectuée, l'avertissement persiste. Il faudra donc regarde plus longement à ce problème
+Le serveur DNS révèle la version de son logiciel dans ses réponses DNS, il faut modifier le configuration dans le serveur dns pour y ajouter ```version "not currently available";``` . Une fois la commande effectuée, l'avertissement persiste. Il faudra donc regarder plus longuement à ce problème
 
 * **Syntaxe** : Vérifie les enregistrements DNS
 * **Zone** : vérifie la configuration générale du fichier zone 
