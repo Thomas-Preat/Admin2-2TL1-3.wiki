@@ -196,15 +196,31 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 ## 2.1. Génération des clés et signature de la zone
 
 - Documentez les modifications effectuées
+
+Pour configurer DNSSEC sur bind9, il faut ajouter deux ligne dans notre fichier de configuration ```named.conf``` : 
+```inline-signing yes;```, qui indique que les signatures seront stockées dans un fichier séparé de la zone; cela permet d'éviter que la signature soit directement insérée dans le fichier de zone.
+```dnssec-policy default;``` spécifie qu'on utilise la politique par défault de dnssec qui, entre autres, configure automatiquement la génération des clés et la signature des enregistrements de la zone
+
+Une fois ces deux lignes ajoutées, il faut redémarer le service dns pour prendre en compte les mises à jour.
+
 - Après redémarrage de votre serveur, quels changements observez-vous? 
+
+DNSSEC protège la zone DNS, des nouveaux enregistrements de signatures sont dans la zone
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
+Il faut se rendre dans le container dns avec la commande ```docker exec -it dns bash```, ensuite se rendre dans le dossier ```/var/cache/bind``` et taper la commande ```dnssec-dsfromkey -2 <clef.key>```. La commande retourne le record DS
+
 - Reproduisez ici votre record DS. 
+
+```CC5BC9576BECB20EF00804A6FB423B0D6A09D8680CF145C94D5A948AD6A741CE```
+
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
