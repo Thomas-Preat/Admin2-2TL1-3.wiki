@@ -230,6 +230,7 @@ Il faut se rendre dans le container dns avec la commande ```docker exec -it dns 
 ![image](https://github.com/user-attachments/assets/d022d4a9-e27c-4ba8-ae34-a774034c5b1b)
 
 * Le 3eme outil est delv 
+
 Delv nous renvoie pour l'instant un problème de chaine de confiance mais il y a la même erreur avec google.com. Nous cherchons actuellement une solution
 
 ![image](https://github.com/user-attachments/assets/ee0b385e-ad8c-41fa-9bec-f33d42778e30)
