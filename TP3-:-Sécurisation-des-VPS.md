@@ -9,16 +9,23 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 - [ ] Mettre à jour le système d'exploitation
 
-La commande ```sudo apt update``` permet de mettre à jour
+La mise à jour du système est faite avec la commande suivante : ```sudo apt update```
+
 - [ ] Modifier le port d'écoute SSH par défaut.  
 
-Pour ça il faut se rendre dans le fichier ```/etc/ssh/sshd_config``` on l'ouvre avec nano ( ou autre ) et on met un ```sudo``` devant la commande pour avoir les accès. La commande complète est donc ```sudo nano /etc/ssh/sshd_config```. Ensuite il faut trouver la ligne port dans le fichier, le port par défault est le 22. Il faut le changer par un nombre entre 46152 et 65535. Si la ligne du port étrait commentée, il faut bien sûr la décommenter. Pour finir il faut enregistrer le fichier et redémarrer le service avec la commande ```sudo systemctl restart sshd```
+Pour modifier le port d'écoute par défault, il faut modifier le fichier de configuration ```/etc/ssh/sshd_config``` en y accédant avec ```sudo``` pour avoir les privilèges administrateurs.
+Dans ce fichier, nous avons localisé la ligne contennat le port par défault (22). Il est recommandé par OVH de changer cette valeur par nombre compris entre 46152 et 65535. Si la ligne est commentée, il faut la décommenter.
+Une fois la modification effectuée, il faut enregistrer le fichier et appliquer les changements en redémarrant le service ssh avec la commande ```sudo systemctl restart sshd```
+
 - [ ] Créer un utilisateur avec des droits restreints
 
-Il faut taper la commande ```sudo adduser <username>```. Il faut remplacer username par le vrai nom du user. L'ordinateur va demander de définir un mot de passe pour cet utilisateur, puis, d'entrer les informations sur le nouvel user mais ce n'est pas obligatoire. 
+pour créer un utilisateur avec des droits restreints, on utilise la commande ```sudo adduser <username>```, on remplace le <username> par le nom choisit pour l'utilisateur. Le système demandera ensuite de définir un mot de passe pour ce compte. Il sera aussi possible de renseigner des informations sur l'utilisateur comme son nom complet et d'autres détails mais cette étape n'est pas impérieuse.
+
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 
-On modifie le fichier```/etc/ssh/sshd_config``` avec la commande ```sudo nano /etc/ssh/sshd_config```. Ensuite, on cherche la ligne PermitRootLogin et on la change en PermitRootLogin no. Si la ligne est commentée, on la décommente. Enfin, on enregistre et on redémarre le service SSH avec ```sudo systemctl restart sshd```
+Pour renforcer la sécurité du serveur, il est recommandé de désactiver l'accès ssh pour l'utilisateur ```root```. Pour ça, il faut se rendre dans le fichier```/etc/ssh/sshd_config``` avec ```sudo```. Dans le fichier, il faut localiser la ligne ```PermitRootLogin yes``` qu'il faut changer par ```PermitRootLogin no```. Si la ligne est commentée, il faut la décommenter. 
+Pour finir, il faut redémarrer le service ssh grâce à la commande ```sudo systemctl restart sshd```
+
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 ```Pas encore réalisé```
