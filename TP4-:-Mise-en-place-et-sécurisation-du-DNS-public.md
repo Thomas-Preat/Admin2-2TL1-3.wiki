@@ -141,7 +141,7 @@ ns.l1-3 IN A 54.36.183.216
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
  
-![image](https://github.com/user-attachments/assets/d60b5311-98e2-4f4f-9aaa-3f1acb758632)
+![image](https://github.com/user-attachments/assets/d606afe0-d341-45ed-b7f4-0e2fdfaff5ea)
 
 - Expliquez avec vos mots ce que signifie chaque test
 
@@ -149,12 +149,39 @@ ns.l1-3 IN A 54.36.183.216
 * **Système** : vérifie que leserveur DNS fonctionne correctement et qu’il est bien configuré
 * **Basique** : teste les réponses de base du DNS - ex: véridier que le nom de domaine répond
 * **Adresse** : regarde si votre domaine pointe bien vers une adresse IP correcte
+
+![image](https://github.com/user-attachments/assets/b33430ba-20f2-4eb1-b5dc-9fc625d4d3eb)
+
+Ici, l'avertissement signifie que nous n'avons pas d'enregistrement inverse dns (PTR). Pour régler le problème, il faudrait demander à OVH d'ajouter un PTR pour l'ip de notre serveur de noms
 * **Connectivité** : vérifie si les serveurs DNS sont joignables depuis l’extérieur
+
+![image](https://github.com/user-attachments/assets/ff5ea856-7c8a-409d-ad7d-234601661a04)
+
+le problème est que toutes les adresses IPv4 des serveurs faisant autorité se trouvent dans le même AS (16276) et toutes les adresses IPv4 des serveurs de noms sont annoncées dans le même préfixe IPv4. La solution serait de répartie les serveurs de noms sur différents préfixes IPv4
+
 * **DNSSEC** : teste la sécurité DNS (DNSSEC)
+
+![image](https://github.com/user-attachments/assets/634c7368-821b-42ef-84f8-34f164ba7a7d)
+
+La solution serait d'ajouter un enregistrement DS dans la zone parente qui correspond à la clé publique DNSKEY de la zone enfant
+
 * **Délégation** : vérifie si la délégation du domaine aux serveurs DNS est correcte
+
+![image](https://github.com/user-attachments/assets/2b009b42-e404-488f-bb29-deb057b65fba)
+
+Le problème est que le nombre de serveurs de noms dans lma config de zone ne respecte pas le minimum requis, il faudrait au moins deux serveurs de noms mais ici pour les tp nous n'en avons qu'un
+
 * **Serveur de nom** : Analyse si le serveur dns répond bien
+
+Le serveur DNS révèle la version de son logiciel dans ses réponses DNS, il faut modifier le configuration dans le serveur dns pour y ajouter ```version "not currently available";``` . Une fois la commande effectuée, l'avertissement persiste. Il faudra donc regarde plus longement à ce problème
+
 * **Syntaxe** : Vérifie les enregistrements DNS
 * **Zone** : vérifie la configuration générale du fichier zone 
+
+![image](https://github.com/user-attachments/assets/aa8ee7a7-e8d5-45e2-8028-336579492116)
+
+Il n'a pas encore d'enregistrement MX, ce point sera réglé après le tp sur la mise en place du mail. Il n'y a aucune politique SPF, ce qui peut causer des problèmes pour les envois de mails. Cette partiue sera également à configurer pendant le tp mail
+
 
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
 
