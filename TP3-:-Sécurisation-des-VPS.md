@@ -31,16 +31,17 @@ Pour finir, il faut redémarrer le service ssh grâce à la commande ```sudo sys
 ```Pas encore réalisé```
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
-Pour installer Fail2Ban, la commande a taper est ```sudo apt install fail2ban```. Ensuite copier le fichier f2b avec cette commande ```sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local```. On ouvre ensuite le fichier. dans la partie ou le port est indiqué il faut modifier les lignes ou en ajouter pour avoir ça. Ici ssh est le port choisi
-
+Linstallation de fail2ban se fait avec la commande ```sudo apt install fail2ban```. Un fois installé, il est recommander de copier le fichier de configuration par défault et de le personnaliser. La copie se fait avec la commande ```sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local```
+Pour modifier le nouveau fichier de configuration, il faut l'ouvrir avec ```sudo``` pour disposer des droits d'administrateur. Une fois dans le fichiern, il faut localiser la partie ssh et remplacer le port par défault.
 ![image](https://github.com/user-attachments/assets/c92e0c82-afda-4637-a74b-9b9fd156d0ef)
-Pour finir il faut redémarrer le service :  ```sudo systemctl restart fail2ban```
+Enfin, il faut enregistrer le fichier puis redémarrer le service fail2ban avec la commande ```sudo systemctl restart fail2ban```
 
 ## 2. Mise en place de l'authentification SSH par clé
-Il faut créer les clefs ssh ( pub et priv ) o, utilise la commande ```ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa```. après pour copier sur le serveur on utilise la commande ```ssh-copy-id -p <port> debian@<ipv4>```. Quand c'est fait, on peut normalement déjà se connecter grâce à la clef ssh. Pour vérifier, on sort et on se reconnecte au VPS avec ```ssh -p <port> @debian<ipv4>```. La connection devrait se faire automatiquement. SI tout est ok on peut alors enlever la connection par mot de passe. Pour ça, il faut se rendre dans le fichier ```/etc/ssh/sshd_config``` avec ```sudo nano``` il faut chercher les lignes suivantes et les modifier comme ça : PasswordAuthentication no et PubkeyAuthentication yes.
-Puis on redémarre le service ssh ```sudo sytemctl restart ssh```
 
-
+La première étape est de générer une paire de clefs ssh ( publique et privée ) sur la machine locale avec cette commande : ```ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa```. Cela va créer deux clefs (id_rsa et id_rsa.pub) qui seront stockées dans le répertoire ```~/.ssh/```. Lors de la création des clefs, la machine demande si l'on veut créer une passphrase mais nous avons sauté cette étape.
+Une fois les clefs générées, nous les copions sur le VPS avec la commande ```ssh-copy-id -p <port> debian@<ipv4>``` qui va copier le contenu de la clef publique dans le fichier ```~/.ssh/authorized_keys``` dans le répertoire debian du vps, ce qui va authoriser la connexion sans mot de passe.
+Pour tester le bon fonctionnement, on se déconnecte du vps et on essaye de se reconnecter avec la commande ```ssh -p <port> debian@<ipv4>```. Si tout est bien configuré, la connexion devrait s’établir automatiquement sans demande de mot de passe.
+Une fois que la connexion par clef est effective, nous désactivons l'authentification par mot de passe Pour cela, nous nous rendons dans le fichier de configuration ssh en mode superviseur avec cetet commande : ```sudo nano /etc/ssh/sshd_config```. Nous recherchons la ligne ```PasswordAuthentication yes``` pour la remplacer par ```PasswordAuthentication no```
 
 ## 3.  Prise en main du VPS
 
