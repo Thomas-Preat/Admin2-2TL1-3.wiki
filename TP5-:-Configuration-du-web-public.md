@@ -148,7 +148,7 @@ Pour finir, nous avons vérifié les logs des services. Nous avons utilisé cett
 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
-Le déploiement de notre environnement a été effectué en utilisant Docker Compose pour simplifier la gestion des services liés à notre application. Voici un aperçu du fichier docker-compose.yml que nous avons utilisé pour configurer les services :
+Le déploiement de notre environnement a été effectué en utilisant Docker Compose pour simplifier la gestion des services liés à notre application. Voici un aperçu du fichier compose.yml que nous avons utilisé pour configurer les services :
 
 **fichier compose.yml**
 ```bash
