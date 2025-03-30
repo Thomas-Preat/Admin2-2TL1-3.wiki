@@ -5,17 +5,17 @@ Date de réalisation : 23/032025
 
 Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
 
-Tout d'abord pour la configuration du serveur, sous les conseils de PA, nous avons modifier le fichier jail.local de fail2ban pour ( dans la partie sshd ) mettre ```systemd```dans backend, ce qui permet de faire fonctionner le systeme correctement après l'avoir lancé avec ```sudo systemctl start fail2ban```
+La première étape a été de configurer le fichier jail.local de Fail2Ban, en suivant les conseils de PA. Nous avons modifié la configuration de sshd en remplaçant le backend par systemd, ce qui permet de garantir une gestion correcte des processus Fail2Ban après le démarrage du service avec la commande ```sudo systemctl start fail2ban```
 
 ![image](https://github.com/user-attachments/assets/72434c1b-9524-4664-8032-d861e633e267)
 
 ![image](https://github.com/user-attachments/assets/40f9e500-a892-4e18-bbdc-a920a90d42f8)
 
-Ensuite nous avons fait un rapide check du tp3 pour vérifier que tout était bien mis en place.
+Ensuite, nous avons effectué un rapide contrôle sur le TP3 pour vérifier que toutes les configurations nécessaires étaient en place.
 
-Pour continuer nous avons rechercher les éventuelles mises à jour à faire et tout était déjà à jour.
+Nous avons aussi vérifié les mises à jour disponibles, tout était déjà à jour, ce qui a permis de garantir que notre serveur dispose des derniers patchs de sécurité.
 
-Pour finir nous avons changé l'image de nginx que nous utilisions car nous avions mis latest. Nous l'avons changée pour ```stable``` dans le ```compose.yml```.
+Enfin, pour améliorer la sécurité de notre environnement Docker, nous avons modifié l'image de Nginx utilisée dans le fichier ```compose.yml```. Plutôt que d'utiliser l'image latest, nous avons opté pour une version stable.
 
 
 # 3. Sécurisation des données
@@ -25,28 +25,36 @@ Pour finir nous avons changé l'image de nginx que nous utilisions car nous avio
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
-Nous avons modifié le fichier ```compose.yml``` . Nginx est maintenant uniquement dans ```dmz_net``` et ne peut donc pas parler avec la db directement. Php est dans les réseaux ```dmz_net``` et ```db_net``` il peut donc communiquer avec nginx et la db. Quand à la db, elle est dans ```db_net``` et n'est accessible que par php.
+Afin d’isoler la base de données, nous avons ajusté la configuration du fichier ```compose.yml```. Nous avons placé Nginx dans le réseau ```dmz_net``` pour qu'il ne puisse pas accéder directement à la base de données. Le serveur PHP se trouve sur les réseaux ```dmz_net``` et ```db_net```, ce qui lui permet de communiquer avec Nginx et la base de données. Quant à la base de données, elle est exclusivement accessible par PHP, étant confinée dans le réseau ```db_net```.
 
-On lance les maj avec ```docker compose down``` puis ```docker compose up```
+Pour appliquer ces modifications, nous avons redémarré les services Docker avec les commandes suivantes :
 
-Pour tester la connectivité on a ping ```docker exec -it nginx ping php``` ,```docker exec -it php ping db``` ,```docker exec -it nginx ping db```. Les deux premiers fonctionnent mais le 3eme le vois pas db donc ```unreachable```
+```docker compose down``` puis ```docker compose up```
+
+Pour tester la connectivité on a ping ```docker exec -it nginx ping php``` ,```docker exec -it php ping db``` ,```docker exec -it nginx ping db```. Les deux premiers pings ont fonctionné, prouvant la connectivité entre Nginx et PHP, ainsi qu'entre PHP et la base de données. Le troisième ping a échoué, car Nginx ne peut pas accéder à la base de données, ce qui confirme l'isolation.
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 - Documentez les modifications effectuées
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+
+
+
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
 - Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.
 
-Pour backup la db, nous avons tapé la commande ```$ docker exec <container-name> mariadb-dump --all-databases -uroot -p"$MARIADB_ROOT_PASSWORD"'  > /some/path/on/your/host/all-databases.sql ```, cette commande va effectuer une sauvegarde complète de la db directement à l'intérieur du container docker.
+Nous avons utilisé la commande suivante pour effectuer un backup complet de la base de données : ```docker exec <container-name> mariadb-dump --all-databases -uroot -p"$MARIADB_ROOT_PASSWORD" > /some/path/on/your/host/all-databases.sql ```
+
+Cette commande effectue une sauvegarde complète de la base de données en utilisant l'outil ```mariadb-dump``` et en la stockant dans un fichier sur l'hôte Docker.
+
 
 ## 3.4. Logs de la DB
 
 - Documentez brièvement comment accéder aux logs de la DB. 
 
-Pour accéder aux logs du container, on tape la commande ```docker logs -f <container-name>``` (cheznous le container name = mariadb
+Pour accéder aux logs du container, on tape la commande ```docker logs -f <container-name>``` (cheznous le container name = mariadb)
 
  4. Sécurisation des communications avec HTTPS
 
@@ -158,3 +166,6 @@ Il ne trouvait pas le blog, on a ajouté dans le ngnix.conf pour rediriger le tr
 Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la procédure et prouvez qu'elle fonctionne sur votre domaine (par ex. via des screenshots). 
 
 Après avoir tapé la commande ```certbot certonly --manual --preferred-challenges=dns --email \<votre email\> --agree-tos -d \*.lx-y.ephec-ti.be``` avec les bons arguments, le bot nous demande des infos telles que l'adresse mail, le pays, la ville ,le FQDN... Un fois ca validé, le bot nous donne un token à placer dans la fichier de zone.
+
+
+> tp réécris en partie avec ChatGPT
