@@ -52,7 +52,7 @@ Le second site est hébergé sous le sous-domaine blog.l1-3.ephec-ti.be. Il sert
 
 Pour la journalisation, un format personnalisé a été mis en place. Chaque entrée de log commence par le nom du site ([$host]), ce qui permet d’identifier rapidement quel site a généré la requête. En plus de cela, les logs contiennent des informations utiles comme l’adresse IP du visiteur ($remote_addr), l’horodatage local de la requête ($time_local), le code de statut HTTP retourné par le serveur ($status), la requête effectuée ($request), ainsi que la quantité de données envoyées dans la réponse ($body_bytes_sent). Toutes ces informations sont envoyées vers la sortie standard (/dev/stdout), ce qui permet de suivre en temps réel les activités des sites et de faciliter la gestion des accès.
 
-**Voici les creenshots qui prouvent le bon fonctionnement**
+**Voici les screenshots qui prouvent le bon fonctionnement**
 
 ![tp5admin](https://github.com/user-attachments/assets/867b8a3f-5e84-448c-a9d9-1c75dc623289)
 
