@@ -73,12 +73,12 @@ Pour mettre en place cette db il faut d'abord démarrer un container mariaDB ave
 
 Une fois ces commandes entrées il faut ajouter du contenu à notre DB. Pour cela, il faut se connecter au serveur MySQL avec la commande précédente et créer la DB avec ```CREATE DATABASE woodytoys;```. Cette commande effectuée, il convient de sortir du container et de créer un fichier .sql dans le vps pour y mettre les commandes sql pour envoyer ce contenu sur le flux stdin du serveur mariaDB avec la commande ```mysql -h <IP du container MariaDB> -u root -pmypass < woodytoys.sql```.
 
-On peut vérifier le bon fonctionnement en rentrant une nouvelles fois dans le container en en tapant une commande comme ```show tables;``` ou ```select * from products``` . Tout est ok; il y a bien un retour avec la table créée et les produits
+On peut vérifier le bon fonctionnement en rentrant une nouvelle fois dans le container en tapant une commande comme ```show tables;``` ou ```select * from products``` . Tout est ok; il y a bien un retour avec la table créée et les produits.
 
 
 La deuxième étape consiste à créer un fichier PHP permettant de récupérer et d'afficher les données de notre db
 
-Il faut créer un sous répertoire pour tous les fichiers du container php et y ajouter un nouveau Dockerfile. Puis il faut ajouter un fichier ```products.php``` dans le dossier contenant les fichiers .html. Il faut ensuite changer la configuration nginx pour modifier le virtualhost et indiquer ce qu'il faut faire avec les fichiers .php, à savoir, le transmettre au protocole FastCGI au container php.
+Il faut créer un sous répertoire pour tous les fichiers du container php et y ajouter un nouveau Dockerfile. Puis il faut ajouter un fichier ```products.php``` dans le dossier contenant les fichiers ".html". Il faut ensuite changer la configuration nginx pour modifier le virtualhost et indiquer ce qu'il faut faire avec les fichiers ".php", à savoir, le transmettre au protocole FastCGI au container php.
 
 Nous avons vérifié que notre script PHP fonctionnait correctement en accédant à ```www.l1-3.ephec-ti.be/products.php```. Tout était ok et la page affichait bien les produits comme demandé dans le fichier .sql
 
