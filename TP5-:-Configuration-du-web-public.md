@@ -52,8 +52,6 @@ Le second site est hébergé sous le sous-domaine blog.l1-3.ephec-ti.be. Il sert
 
 Pour la journalisation, un format personnalisé a été mis en place. Chaque entrée de log commence par le nom du site ([$host]), ce qui permet d’identifier rapidement quel site a généré la requête. En plus de cela, les logs contiennent des informations utiles comme l’adresse IP du visiteur ($remote_addr), l’horodatage local de la requête ($time_local), le code de statut HTTP retourné par le serveur ($status), la requête effectuée ($request), ainsi que la quantité de données envoyées dans la réponse ($body_bytes_sent). Toutes ces informations sont envoyées vers la sortie standard (/dev/stdout), ce qui permet de suivre en temps réel les activités des sites et de faciliter la gestion des accès.
 
-> partie étoffée avec chatGPT
-
 **Voici les creenshots qui prouvent le bon fonctionnement**
 
 ![tp5admin](https://github.com/user-attachments/assets/867b8a3f-5e84-448c-a9d9-1c75dc623289)
@@ -68,7 +66,28 @@ Pour la journalisation, un format personnalisé a été mis en place. Chaque ent
 # 2. Site web dynamique
 
 - Documentez la mise en oeuvre de votre site web dynamique.  
-Tout d'abord, ona mis en place la db en installant mariadb-client et en y ajoutant la table product. Ensuite on a écrit le fichier ```php```, le ```compose.yml```. 
+
+Pour mettre en place un site web dynamique, il y a plusieurs étapes. La première consites à mettre en place une database. Dans le cadre de nos TP's nous utiliseront mariaDB. 
+
+Pour mettre en place cette db il faut d'abord démarrer un container mariaDB avec la commande ```docker run --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb ```. On installe ensuite le client avec ```mysql -h <IP du container mariaDB> -u root -p```.
+
+Une fois ces commandes entrées il faut ajouter du contenu à notre DB. Pour cela, il faut se connecter au serveur MySQL avec la commande précédente et créer la DB avec ```CREATE DATABASE woodytoys;```. Cette commande effectuée, il convient de sortir du container et de créer un fichier .sql dans le vps pour y mettre les commandes sql pour envoyer ce contenu sur le flux stdin du serveur mariaDB avec la commande ```mysql -h <IP du container MariaDB> -u root -pmypass < woodytoys.sql```.
+
+On peut vérifier le bon fonctionnement en rentrant une nouvelles fois dans le container en en tapant une commande comme ```show tables;``` ou ```select * from products``` . Tout est ok; il y a bien un retour avec la table créée et les produits
+
+
+La deuxième étape consiste à créer un fichier PHP permettant de récupérer et d'afficher les données de notre db
+
+Il faut créer un sous répertoire pour tous les fichiers du container php et y ajouter un nouveau Dockerfile. Puis il faut ajouter un fichier ```products.php``` dans le dossier contenant les fichiers .html. Il faut ensuite changer la configuration nginx pour modifier le virtualhost et indiquer ce qu'il faut faire avec les fichiers .php, à savoir, le transmettre au protocole FastCGI au container php.
+
+Nous avons vérifié que notre script PHP fonctionnait correctement en accédant à ```www.l1-3.ephec-ti.be/products.php```. Tout était ok et la page affichait bien les produits comme demandé dans le fichier .sql
+
+Nous avons testé la connexion à la base de données en modifiant le fichier products.php. Nous y avons ajouté une requête SQL simple (SELECT * FROM product;) et affiché les résultats sous forme de tableau HTML.
+
+Lors de nos tests, nous avons rencontré un problème de connexion à la base de données. Après quelques recherches et une aide précieuse de P-A, nous avons compris qu’un simple redémarrage du container MariaDB suffisait à régler le souci après une modification dans la db.
+
+Voici le fichier compose permettant de lancer les containers.
+
 **fichier compose.yml**
 ```bash
 services:
@@ -114,4 +133,4 @@ On a démarré les services avec ```docker compose up``` puis, on peut vérifier
 ![image](https://github.com/user-attachments/assets/2006928c-c621-49fb-9491-a9d3fde4e800)
 
 
-**Certaines parties du rapport on été réécrites avec chatGPT**
+> Certaines parties du rapport on été réécrites avec chatGPT
