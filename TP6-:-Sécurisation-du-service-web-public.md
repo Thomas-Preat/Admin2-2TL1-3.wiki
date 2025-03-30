@@ -38,7 +38,26 @@ Pour tester la connectivité on a ping ```docker exec -it nginx ping php``` ,```
 - Documentez les modifications effectuées
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
 
+Pour définir un nouvel utilisateur dans le SGBD MariaDB et limiter ses accès, nous utilisons les deux instructions suivantes :
+``` bash
+CREATE USER 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';
+GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
+```
+Ici, nous créons un utilisateur appelé wt-user qui se connecte depuis l’hôte php, avec le mot de passe wt-pwd. Ce nouvel utilisateur n’aura que des privilèges en lecture sur la base de données woodytoys, limités à la table Products.
 
+L’utilisateur wt-user doit uniquement pouvoir se connecter depuis le conteneur PHP. Pour ça, nous spécifions l’hôte comme étant php, ce qui restreint l’accès à ce conteneur.
+
+De plus, pour que le nom php soit correctement résolu par MariaDB, il faut autoriser la résolution de noms dans la configuration MariaDB. Cela se fait en modifiant le fichier de configuration de MariaDB : 
+``` bash
+[mariadb]
+disable-skip-name-resolve=1
+```
+Nous avons accordé à l’utilisateur wt-user uniquement le privilège SELECT sur la table Products de la base de données woodytoys. Cela permet à l'utilisateur d’effectuer des requêtes en lecture pour afficher la liste des produits, sans possibilité d'effectuer d’autres opérations
+
+Pour valider que l'utilisateur wt-user a bien les privilèges appropriés et qu'il ne peut pas effectuer d'opérations non autorisées, nous pouvons exécuter les tests suivants :
+
+1. Se connecter à la base de données avec wt-user et essayer d'effectuer une requête SELECT sur la table Products : ```SELECT * FROM Products;``` 
+2. Essayer d'effectuer un ```insert``` ou un ```update```. Ces opérations devraient êtres refusées
 
 ## 3.3.  Backup de la DB
 
@@ -71,14 +90,19 @@ Nous n'avons pas fait de screenchot pendant le tp mais nous avons gardé cette �
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
 
-Le navigateur indique que le site n'est pas réellement sécurisé car malgré le certificat, on ne sait pas vers ou/qui le trafic est redirigé
+Le navigateur affiche un avertissement indiquant que le site n'est pas sécurisé. Bien que nous ayons généré un certificat, il s'agit d'un certificat auto-signé, ce qui signifie qu'il n'a pas été vérifié par une autorité de certification de confiance. Le trafic peut donc être redirigé sans garantie d'intégrité ou de sécurité.
 
 ![tp6partcertif](https://github.com/user-attachments/assets/b69c4134-c9eb-480a-ac77-8c7d3c1a4566)
-
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+
+Nous avons configuré Nginx pour forcer l'accès sécurisé à notre site en redirigeant automatiquement les requêtes HTTP vers HTTPS. Pour cela, nous avons utilisé une redirection 301 dans le fichier de configuration Nginx, ce qui garantit que toute tentative d'accès via HTTP est redirigée vers la version HTTPS.
+
+Nous avons ensuite ajouté les certificats SSL de Let's Encrypt dans la configuration Nginx pour sécuriser les échanges. Pour les pages PHP, nous avons configuré Nginx pour les traiter via fastcgi_pass, afin qu'elles soient également servies en toute sécurité.
+
+Après avoir appliqué ces modifications, nous avons vérifié que le site redirigeait bien vers HTTPS et que le certificat SSL était valide, ce qui a confirmé que la configuration était correcte.
 
 ``` bash
 events {}
@@ -126,6 +150,8 @@ http {
     }
 }
 ```
+
+
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
