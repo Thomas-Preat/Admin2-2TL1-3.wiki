@@ -166,7 +166,17 @@ services:
   php:
     build: php
     volumes:
-      - ./html/www:/var/www/html/www   
+      - ./html/www:/var/www/html/www
+    container_name: php
+
+  mariadb:
+    image: mariadb:11.1
+    volumes:
+      - ./db/sql:/docker-entrypoint-initdb.d/
+
+    environment:
+      - MARIADB_ROOT_PASSWORD=mypass
+    container_name: mariadb
 ```
 
 On démarre les services docker et on vérifie l'état des containers avec ```docker compose up``` et ```docker ps```
