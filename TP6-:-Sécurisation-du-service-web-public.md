@@ -7,7 +7,7 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 Tout d'abord pour la configuration du serveur, sous les conseils de PA, nous avons modifier le fichier jail.local de fail2ban pour ( dans la partie sshd ) mettre ```systemd```dans backend, ce qui permet de faire fonctionner le systeme correctement après l'avoir lancé avec ```sudo systemctl start fail2ban```
 
-![image](https://github.com/user-attachments/assets/483e57e2-c8cf-4ea9-b132-36e9d6dc5814)
+![image](https://github.com/user-attachments/assets/72434c1b-9524-4664-8032-d861e633e267)
 
 ![image](https://github.com/user-attachments/assets/40f9e500-a892-4e18-bbdc-a920a90d42f8)
 
