@@ -121,16 +121,69 @@ Pour vérifier que cela fonctionne bien, on teste le site sur une page web. Au d
 
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu.
 
-![image](https://github.com/user-attachments/assets/b090e6d9-e684-4cfb-887f-bb4ca6c11671)
- 
+1. Validation de la base de données MariaDB
+
+Pour commencer, il faut vérifier que la db était accessible. On accède à la db avec les commandes
+```bash
+docker exec -it mariadb bash
+mysql -u root -p
+```
+Puis, une fois à l'intérieur il faut vérifier que la db était bien créée avec ses données avec 
+```bash
+SHOW DATABASES;
+USE nom_de_la_base;
+SHOW TABLES;
+DESCRIBE product;
+```
+
+2. Validation du serveur PHP avec Nginx
+
+Ensuite, il faut vérifier que le serveur PHP fonctionne correctement en lien avec Nginx. Nous avons ouvert le site via notre navigateur à l'URL de notre VPS pour tester la connexion. On voit que php va bien chercher les données et les affichent sur la page /products
+
+![425773756-b090e6d9-e684-4cfb-887f-bb4ca6c11671](https://github.com/user-attachments/assets/ce19bd4d-7754-4344-9f6f-945dda846be1)
+
+3. Validation des logs Docker
+
+Pour finir, nous avons vérifié les logs des services. Nous avons utilisé cette commande pour afficher les logs de tous les services Docker et vérifier s'il n'y avait pas d'erreurs ```docker compose logs ```
+
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
-On a démarré les services avec ```docker compose up``` puis, on peut vérifier les logs directement dans la console
+Le déploiement de notre environnement a été effectué en utilisant Docker Compose pour simplifier la gestion des services liés à notre application. Voici un aperçu du fichier docker-compose.yml que nous avons utilisé pour configurer les services :
 
-![image](https://github.com/user-attachments/assets/442fcd2f-4b92-4040-bb44-58ebde2cf3da)
+**fichier compose.yml**
+```bash
+services:
+  web:
+    image: nginx:stable
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./conf/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./html:/var/www/html:ro
+    container_name: web
 
+  php:
+    build: php
+    volumes:
+      - ./html/www:/var/www/html/www   
+```
 
-![image](https://github.com/user-attachments/assets/2006928c-c621-49fb-9491-a9d3fde4e800)
+On démarre les services docker et on vérifie l'état des containers avec ```docker compose up``` et ```docker ps```
+
+![image](https://github.com/user-attachments/assets/c3347e70-151e-4fed-9627-4a08e9255318)
+
+Nous avons testé la connexion au site web en ouvrant l'URL correspondante dans notre navigateur
+
+Tous les services ont été correctement déployés et validés :
+
+Le serveur Nginx a correctement servi les fichiers HTML et PHP.
+
+Le serveur PHP a bien interagi avec la base de données MariaDB, permettant d'afficher les données dynamiques.
+
+La base de données MariaDB était bien accessible, et les données ont été affichées correctement dans le site web.
+
+Le déploiement Docker Compose a été réussi et tout fonctionne comme prévu. Tous les services nécessaires au fonctionnement de l'application web dynamique sont en place, et les tests de validation ont confirmé leur bon fonctionnement.
 
 
 > Certaines parties du rapport on été réécrites avec chatGPT
