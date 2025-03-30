@@ -117,7 +117,7 @@ services:
     container_name: mariadb
 ```
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
-Pour vérifier que cela fonctionne bien, on teste le site sur une page web. Au début ca ne fonctionnait pas, nous avions un problème avec la db. Après une longue réfléxion pour avons vu qu'il fallait en fait redémarrer la db après chaque changement sinon elle ne les prenaient pas en compte. Une fois le redémarrage du container effectué ca a fonctionné
+Pour vérifier le bon fonctionnement du site, nous l'avons testé sur une page web. Au départ, cela ne fonctionnait pas en raison d'un problème avec la base de données. Après une longue réflexion, nous avons réalisé qu'il était nécessaire de redémarrer la base de données après chaque modification, sans quoi les changements n’étaient pas pris en compte. Une fois le redémarrage du conteneur effectué, tout a fonctionné correctement.
 
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu.
 
