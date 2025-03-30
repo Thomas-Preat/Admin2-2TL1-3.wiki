@@ -167,7 +167,7 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 
-Après avoir tapé les commandes du tp, tout fonctionne, le site n'affiche plus le 'message de méfiance'
+Oui, après avoir tapé les commandes du tp, tout fonctionne, le site n'affiche plus le 'message de méfiance'
 
 ![Capture d'écran 2025-03-23 202135](https://github.com/user-attachments/assets/f12ab0ba-a053-4328-84b4-aa5d8a2081e6)
 
