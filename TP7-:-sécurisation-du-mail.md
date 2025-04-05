@@ -5,7 +5,8 @@ Date de réalisation : 05/04/2025
 
 # Environnement de travail et organisation
 
-Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.  
+Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.
+Tous les services se trouvent sur le VPS de Tristan  
  
 # 1.  Mise en place du service mail
 
