@@ -14,7 +14,8 @@ Tous les services se trouvent sur le VPS de Tristan. Nous nous rassemblons sur T
 # 1.  Mise en place du service mail
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
-La première étape de la configuration du mail est de définir un RR du type mX
+
+La première étape de la configuration du mail est de définir un RR du type MX dans la zone DNS  @       IN MX 10 mail.l1-3.ephec-ti.be.
 
 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
