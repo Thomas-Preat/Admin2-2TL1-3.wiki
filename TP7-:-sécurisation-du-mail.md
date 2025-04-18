@@ -1,9 +1,9 @@
 Noms des auteurs :  Tristan Valcke, Denis Sabaceag, Thomas Préat
-Date de réalisation : 05/04/2025
+Date de réalisation : 18/04/2025
 
 # Introduction
 
-Dans ce tp7, nous avons mis en place le service mail, sa sécurité et les mesure d'authentification ( SPF, DMARK & DKIM)
+Dans le cadre de ce TP7, nous avons procédé à la mise en place d’un service de messagerie électronique, en y intégrant des mécanismes de sécurité ainsi que des mesures d’authentification, notamment SPF, DKIM et DMARC.
 
 # Environnement de travail et organisation
 
@@ -15,7 +15,7 @@ Tous les services se trouvent sur le VPS de Tristan. Nous nous rassemblons sur T
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
 
-La première étape de la configuration du mail est de définir un RR du type MX dans la zone DNS  ```@ IN MX 10 mail.l1-3.ephec-ti.be.``` et un record A pour la machine qu itiens le role de mail ```mail   IN A   54.36.183.216```. Il faut également configurer le RR PTR du VPS, cette étape se fait au niveau du fournisseur.
+La première étape de la configuration du service mail consiste à définir un enregistrement de type MX dans la zone DNS : ```@ IN MX 10 mail.l1-3.ephec-ti.be.```. Il est également nécessaire de créer un enregistrement A pointant vers l’adresse IP de la machine assurant le rôle de serveur mail : ```mail IN A 54.36.183.216```. Enfin, la configuration de l’enregistrement PTR (reverse DNS) du VPS doit être réalisée au niveau du fournisseur d’hébergement.
 
 Ensuite il faut récupérer les fichiers du serveur mail pour son container avec les commandes suivantes 
 ```bash
@@ -23,10 +23,9 @@ DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mails
 wget "${DMS_GITHUB_URL}/compose.yaml" 
 wget "${DMS_GITHUB_URL}/mailserver.env"
 ```
-Ces commandes permettent d'amener 
-un fichier compose et un fichier mailserver.env qu ipermet d'affiner la configuration des variables d'environnement.
+Ces commandes permettent de télécharger le fichier compose.yaml, qui décrit la configuration du conteneur, ainsi que le fichier mailserver.env, utilisé pour définir plus précisément les variables d’environnement du service.
 
-Dans le fichier .env il faut modifier la variable ```SSL_TYPE``` et la mettre à la valeur ```letsencrypt```. Pour les certificats, nous tiliseront les certificats certbots générés pour le web. Ceux ci seront montés dans le compose dans les volumes.
+Dans le fichier .env il faut modifier la variable ```SSL_TYPE``` et la mettre à la valeur ```letsencrypt```. Pour les certificats, nous utiliseront les certificats certbots générés pour le web. Ceux ci seront montés dans le compose dans les volumes.
 
 Une fois TLS configuré, on démarre le container avec un ```docker compose up```.
 
@@ -36,7 +35,7 @@ Ensuite nous avons installé Thunderbird pour pouvoir nous connecter aux adresse
 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 
-Pour checker la configuration du mail nous nous sommes envoyé des mails sur les deux adresses mail créées
+Afin de vérifier la configuration du service mail, nous avons procédé à l’envoi de messages entre les deux adresses mail créées.
 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox.
 
@@ -45,7 +44,13 @@ Nous n'avons pas le résultat car nous faisont le rapport après avoir fini enti
 ### Réponses aux questions
 
 1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
+
+les utilisateurs se trouvent dans une database
+
 2. Quel est le format de mailbox utilisé?  
+
+Le format utilisé est maildir, nous trouvons ca en rentrant dans le container avec ```docker exec``` et en tapant la commande ```grep mail_location /etc/dovecot/conf.d/10-mail.conf```
+
 
 
 # 2. Sécurisation du service mail
