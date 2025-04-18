@@ -15,10 +15,19 @@ Tous les services se trouvent sur le VPS de Tristan. Nous nous rassemblons sur T
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
 
-La première étape de la configuration du mail est de définir un RR du type MX dans la zone DNS  @       IN MX 10 mail.l1-3.ephec-ti.be.
+La première étape de la configuration du mail est de définir un RR du type MX dans la zone DNS  ```@ IN MX 10 mail.l1-3.ephec-ti.be.``` et un record A pour la machine qu itiens le role de mail ```mail   IN A   54.36.183.216```. Il faut également configurer le RR PTR du VPS, cette étape se fait au niveau du fournisseur.
+
+Ensuite il faut récupérer les fichiers du serveur mail pour son container avec les commandes suivantes 
+```bash
+DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" 
+wget "${DMS_GITHUB_URL}/compose.yaml" 
+wget "${DMS_GITHUB_URL}/mailserver.env"
+```
 
 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
+
+
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
 
 ### Réponses aux questions
