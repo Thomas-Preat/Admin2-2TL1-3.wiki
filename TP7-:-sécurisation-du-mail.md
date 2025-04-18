@@ -3,10 +3,13 @@ Date de réalisation : 05/04/2025
 
 # Introduction
 
+Dans ce tp7, nous avons mis en place le service mail, sa sécurité et les mesure d'authentification ( SPF, DMARK & DKIM)
+
 # Environnement de travail et organisation
 
 Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.
-Tous les services se trouvent sur le VPS de Tristan  
+
+Tous les services se trouvent sur le VPS de Tristan. Nous nous rassemblons sur Teams ou dans une classe libre pour réaliser les tp.
  
 # 1.  Mise en place du service mail
 
