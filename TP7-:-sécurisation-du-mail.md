@@ -23,12 +23,24 @@ DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mails
 wget "${DMS_GITHUB_URL}/compose.yaml" 
 wget "${DMS_GITHUB_URL}/mailserver.env"
 ```
+Ces commandes permettent d'amener 
+un fichier compose et un fichier mailserver.env qu ipermet d'affiner la configuration des variables d'environnement.
 
+Dans le fichier .env il faut modifier la variable ```SSL_TYPE``` et la mettre à la valeur ```letsencrypt```. Pour les certificats, nous tiliseront les certificats certbots générés pour le web. Ceux ci seront montés dans le compose dans les volumes.
+
+Une fois TLS configuré, on démarre le container avec un ```docker compose up```.
+
+Lors du premier démarrage le serveur mail nous demande de configurer une adresse mail dans les deux minutes. Celle-ci se crée avec la commande ```docker exec -ti \<CONTAINER NAME\> setup email add user@example.com```. Il faut également créer unalias pour l'adresse postmaster avec cette commande ```docker exec -ti \<CONTAINER NAME\> setup email add user@example.com```.
+
+Ensuite nous avons installé Thunderbird pour pouvoir nous connecter aux adresses créées.
 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 
+Pour checker la configuration du mail nous nous sommes envoyé des mails sur les deux adresses mail créées
 
-- Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+- Montrez le résultat de cette première évaluation du service mail avec MXToolbox.
+
+Nous n'avons pas le résultat car nous faisont le rapport après avoir fini entièrement le tp 
 
 ### Réponses aux questions
 
