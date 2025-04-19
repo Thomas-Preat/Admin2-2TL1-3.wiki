@@ -72,7 +72,12 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
+L'enregistrement MX désigne mail.l1-3.ephec-ti.be comme serveur de messagerie et ce non possède un enregistrement A qui pointe vers l'IP 54.36.183.216
+
 Documentez et commentez le résultat MXToolbox de cette étape.  
+
+Nous n'avons pas le résultat car nous faisont le rapport après avoir fini entièrement le tp 
+
 ### 2.2.2. SPF
 
 - Documentez et commentez le résultat MXToolbox de cette étape.  
