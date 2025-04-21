@@ -61,6 +61,16 @@ Le format utilisé est maildir, nous trouvons ca en rentrant dans le container a
 ### Réponses aux questions
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
+
+Lors de la vérification avec la commande ```docker ps``` et ```netstat -tulpn```, nous constatons que notre serveur mail écoute sur les ports suivants:
+* 25 - SMTP, communication entre serveurs mail
+* 456 - SMTPS, chiffrement implicite TLS
+* 587 - SUBMISSION, envoi des mails
+* 143 - IMAP, réception des mails
+* 993 - IMAPS, réception des mails implicite en TLS
+* 110 & 995 - POP3 & POP3S
+* 4190 - SIEVE, utilisé pour le filtrage des mails
+
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
@@ -72,34 +82,76 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
-L'enregistrement MX désigne mail.l1-3.ephec-ti.be comme serveur de messagerie et ce non possède un enregistrement A qui pointe vers l'IP 54.36.183.216
+L'enregistrement MX du domaine l1-3.ephec-ti.be pointe vers mail.l1-3.ephec-ti.be. Ce dernier possède un enregistrement A pointant vers l’IP publique 54.36.183.216.
+Le record PTR est également correctement configuré, ce qui signifie qu’une requête inverse sur l’adresse IP retourne bien le nom du serveur.
 
 Documentez et commentez le résultat MXToolbox de cette étape.  
 
 Nous n'avons pas le résultat car nous faisont le rapport après avoir fini entièrement le tp 
 
 ### 2.2.2. SPF
+Nous avons ajouté le record suivant dans la zone DNS :
+```bash
+l1-3.ephec-ti.be. IN TXT "v=spf1 mx -all"
+```
+
+Ce record indique que seuls les serveurs listés dans le record MX sont autorisés à envoyer des mails pour notre domaine.
+
 
 - Documentez et commentez le résultat MXToolbox de cette étape.  
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+Nous n'avons pas le résultat car nous faisont le rapport après avoir fini entièrement le tp 
+
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure. 
+
+Le mail arrive bien vers les adresses extérieures mais atterit dans les spams .
+
+![image](https://github.com/user-attachments/assets/72d34fa3-98f4-40ed-aa48-0dd125d9d551)
+
 
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
+D'abord nous générons les clefs DKIM avec la commande 
+```bash
+docker exec -it mailserver setup config dkim
+```
+
+Ensuite nous ajoutons le record DNS TXTavec la clef publique qui se trouve dans ```config/dkim/mail.txt```. Pour finir cette étape il est important de redémarrer le serveur avec ```docker compose down && docker  compose up -d```
+
 - Validez cette configuration en montrant un en-tête de mail
+![image](https://github.com/user-attachments/assets/403c9f74-97ac-4804-a626-c3ed24f2652e)
+
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
+
+![image](https://github.com/user-attachments/assets/d5aa2967-562c-4853-ba34-36a363a16ba8)
+
+Le test DKIM a été effectué avec succès. L'en-tête du mail contient bien une signature DKIM valide. L'analyse effectuéé montre que la clef publique est correctement retrouvée dans le DNS et que les en-têtes ```to```, ```from``` et ```subject``` on été signées, cela assure l'intégrité des champs. Aucun avertissement n'est signalé.
 
 ### 2.2.4. DMARC
 
-
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
+Le record DMARC est généré par un outil en ligne. Une fois généré, il suffit de l'ajouter dans la zone DNS
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+Nous n'avons pas le résultat intermédiaire du spamAssassin car nous faisont le rapport avprès avoir complété le tp, voici le score final:
+
+![image](https://github.com/user-attachments/assets/a6bad039-e09f-4456-a359-90329dab1dc5)
+Le test effectué via le site DKIM Validator nous a permis d'obtenir un score SpamAssassin de 0.208, ce qui signifie que le mail n'est pas considéré comme du spam. Cependant, une analyse détaillée des résultats révèle plusieurs points d'amélioration pour renforcer la fiabilité de notre service de messagerie.
+
+Pour améliorer ce score nous pourrions optimiser la politique DMARC en passant le p=none à la valeur quarantine ou même reject
+
 
 ## 2.3. Filtrage du spam
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.  
+Dans notre fichier mail.env nous passons la variable ENABLE_SPAMASSASSIN à 1. En envoyant un mail de test gr^ce à l'outil SpamAssassin , nous constatons que le mail est bien rejeté
+
+![image](https://github.com/user-attachments/assets/c9a1380e-00c6-40d9-87f4-9fc8240d33f9)
+
+
 - Validez son fonctionnement via la réception d'un email valide
 - Validez son fonctionnement via la réception d'un email suspect
 
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.
+
+> certaines parties ont été réécrites avec chatGPT
