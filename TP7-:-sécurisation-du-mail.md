@@ -39,7 +39,7 @@ Afin de vérifier la configuration du service mail, nous avons procédé à l’
 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox.
 
-Nous n'avons pas le résultat car nous faisont le rapport après avoir fini entièrement le tp 
+Nous n'avons pas le résultat car nous faisont le rapport après avoir fini entièrement le tp, nous mettrons les résultats en toute fin de rapport
 
 ### Réponses aux questions
 
@@ -179,5 +179,12 @@ Dans notre fichier mail.env nous passons la variable ENABLE_SPAMASSASSIN à 1. E
 
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.
+
+# Les résultats MXtoolBox
+![image](https://github.com/user-attachments/assets/6fb0e0a9-204b-49f7-b8f6-e11e3d00f517)
+![image](https://github.com/user-attachments/assets/5e2dd752-73a6-4646-910b-4becd635b1b9)
+![image](https://github.com/user-attachments/assets/17de6670-04bb-46e1-93f8-bc830cdf7ff8)
+![image](https://github.com/user-attachments/assets/d9558733-3215-4e22-95f6-315f5392993a)
+
 
 > certaines parties ont été réécrites avec chatGPT
