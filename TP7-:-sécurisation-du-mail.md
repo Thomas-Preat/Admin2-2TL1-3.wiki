@@ -139,6 +139,32 @@ Le test effectué via le site DKIM Validator nous a permis d'obtenir un score Sp
 
 Pour améliorer ce score nous pourrions optimiser la politique DMARC en passant le p=none à la valeur quarantine ou même reject
 
+Voici la version finale de notre fichier zone 
+```bash
+$ORIGIN l1-3.ephec-ti.be.
+$TTL 3600
+@       IN SOA  ns.l1-3.ephec-ti.be. hostmaster.l1-3.ephec-ti.be. (
+        2025041402 ; Serial
+        3600       ; Refresh
+        1800       ; Retry
+        604800     ; Expire
+        86400      ; Minimum TTL
+)
+@       IN A    54.36.183.216
+@       IN MX 10 mail.l1-3.ephec-ti.be.
+@       IN NS   ns.l1-3.ephec-ti.be.
+@       IN TXT "v=spf1 mx -all"
+
+ns      IN A    54.36.183.216
+www     IN A    54.36.183.216
+blog    IN CNAME www
+mail    IN A    54.36.183.216
+mail._domainkey IN      TXT     ( "v=DKIM1; h=sha256; k=rsa; "
+          "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzJewOwseaYnPALjE8hI2nZmlswfwCmIC5W+iCPWGHQlkd/yDPeQXpRRAMAiYJwf4PliXBQIcHfEErH8Tf9Cm19ptmyjghR/q2p5qou7P/4HWbkPILNTLGohdKGPGWphbsgGjKTJLS+ReV27E6DQRDHrxAIDegebW/VA+BtROd+ZRWxCkLJ1aNg7v8rCCSb9hnBrzHWG1IJZ+gb"
+          "1wpXcZV+mOGrEzBpgTsqkcyXEuTYJwFsAZANHJ9IZHCeqrqtHbtijztg9mdZTdPtyHT2NH0hK59eft43Bf5NQpUnz8mNOY+NyScTVzaLJbLgWYKZnxLq1eMcqxB+xX3X2tP3OAxwIDAQAB" )
+
+_dmarc.l1-3.ephec-ti.be. IN TXT "v=DMARC1; p=none; rua=mailto:trdeth@l1-3.ephec-ti.be; ruf=mailto:trdeth@l1-3.ephec-ti.be; sp=none; ri=86400"
+```
 
 ## 2.3. Filtrage du spam
 
