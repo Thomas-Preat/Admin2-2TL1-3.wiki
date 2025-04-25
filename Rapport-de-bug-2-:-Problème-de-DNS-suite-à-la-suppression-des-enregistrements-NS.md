@@ -14,9 +14,9 @@ Dans le cadre de la configuration d’un serveur DNS (Bind9 sur Debian), un fich
 
 # Reproduire le problème
 
-Les fichiers nécéssaires sont dans la branche troubleshooting_issue. La configuration est très basique et ne comprend que le dns et le web.
+Les fichiers de configuration nécessaires à la reproduction du problème sont disponibles dans la branche troubleshooting_issue. L’infrastructure mise en place est volontairement simplifiée et comprend uniquement les services DNS et Web.
 
-Quand ces fichiers sont sur le vps et les services lancés, on peut essauer de résoudre le nom depuis une autre machine, ce qui renverra un echec.
+Une fois ces fichiers transférés sur le VPS et les services correctement démarrés, une tentative de résolution du nom de domaine depuis une machine cliente distante échoue systématiquement. Cela permet de constater le dysfonctionnement lié à la configuration DNS.
 
 # Analyse du problème
 
