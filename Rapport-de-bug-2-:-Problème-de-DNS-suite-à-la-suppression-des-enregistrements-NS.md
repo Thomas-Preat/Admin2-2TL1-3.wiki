@@ -12,7 +12,13 @@ Dans le cadre de la configuration d’un serveur DNS (Bind9 sur Debian), un fich
 
 ![image](https://github.com/user-attachments/assets/54abbcdc-e431-434b-94b8-5688c32d99fa)
 
-# Étapes pour reproduire le problème
+# Reproduire le problème
 
-Les fichiers nécéssaires sont dans la branche
+Les fichiers nécéssaires sont dans la branche troubleshooting_issue. La configuration est très basique et ne comprend que le dns et le web.
+
+Quand ces fichiers sont sur le vps et les services lancés, on peut essauer de résoudre le nom depuis une autre machine, ce qui renverra un echec.
+
+# Analyse du problème
+
+Pour analyser le problème nous avons utilisé les outils 
 
