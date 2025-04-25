@@ -20,5 +20,57 @@ Quand ces fichiers sont sur le vps et les services lancés, on peut essauer de r
 
 # Analyse du problème
 
-Pour analyser le problème nous avons utilisé les outils 
+Pour analyser le problème nous avons utilisé les outils ```dig``` et ```nslookup```. Nous avons également vérifié les logs du dns et fait un ```checkzone```
+
+# Explication du problème
+
+Les enregistrements NS sont essentiels dans un fichier de zone DNS. Ils indiquent quels serveurs sont autoritaires pour cette zone. Sans ces entrées, la zone n’est pas valide selon la RFC 1035, même si le service Bind9 peut démarrer. Cela entraîne :
+* Une résolution DNS qui échoue car le serveur ne peut pas signaler qu’il est autoritaire
+* Des erreurs dans les outils comme ```dig``` ou ```nslookup```.
+
+# Description de la solution
+
+Il faut modifier le fichier de zone dans ```dns/configFile/l1-3.zone``` et y ajouter un enregistrement ns
+
+```bash
+$ORIGIN l1-3.ephec-ti.be. 
+$TTL 3600
+@	IN SOA	ns.l1-3.ephec-ti.be. hostmaster.l1-3.ephec-ti.be. (
+	2025032302 ; Serial
+	3600	   ; Refresh
+	1800       ; Retry
+	604800     ; Expire
+	86400      ; Minimum TTL
+)
+@	IN A	54.36.183.216
+@	IN NS	ns.l1-3.ephec-ti.be.
+
+ns	IN A	54.36.183.216
+www	IN A    54.36.183.216
+blog    IN CNAME www
+
+# _acme-challenge	IN	TXT	"e2jEvhGLxuEDzVj5pNrjWHRdsxTZ8icKL9uzELv7I2k"
+```
+
+Attention à ne pas oublier d'incrémenter le sérial
+
+Pour vérifier la syntaxe du fichier on peut utiliser la commande ```named-checkzone l1-3.ephec-ti.be /etc/bind/db.l1-3.ephec-ti.be ```
+
+Ensuite on fait ```docker compose down```, ```docker compose build``` et ```docker compose up -d```
+
+# Procédure de validation
+
+Pour valider le bon fonctionnement du DNS, nous utiliserons l'outil ```dig``` pour vérifier la présence du NS ( en localhost ), pour vérifier la résolution du blog et du www.
+
+![image](https://github.com/user-attachments/assets/5baf37be-10d8-40bc-ae73-827a68b019bc)
+![image](https://github.com/user-attachments/assets/da34b68c-b8c9-44a8-88f3-19a6275a4f80)
+![image](https://github.com/user-attachments/assets/51414d7e-414d-49b4-98f4-786b3376b150)
+
+Ensuite, nous vérifions les logs du système
+
+
+
+
+
+
 
