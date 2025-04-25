@@ -68,7 +68,7 @@ Après avoir rencontré un problème lors de la mise en place du service mail su
 
 # 3 Explication du problème
 
-Le problème était simplement qu'après une modification du fichier zone dans dns/configFile/l1-3.zone et de la restauration du backup Nous n'avons pas exécité la commande docker compose --build
+Le problème était simplement qu'après une modification du fichier zone dans dns/configFile/l1-3.zone et de la restauration du backup Nous n'avons pas exécité la commande docker compose build
 
 > texte réécris avec chat gpt pour la mise en forme
 
