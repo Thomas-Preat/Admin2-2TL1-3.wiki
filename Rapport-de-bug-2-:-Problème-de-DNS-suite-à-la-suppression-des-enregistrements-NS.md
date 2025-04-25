@@ -69,6 +69,10 @@ Pour valider le bon fonctionnement du DNS, nous utiliserons l'outil ```dig``` po
 Ensuite, nous vérifions les logs dns avec ```docker logs dns``` 
 ![image](https://github.com/user-attachments/assets/ac6df0c5-254e-45bb-8e58-4b88213bf9bb)
 
+La capture wireshark montre que tout fonctionne
+![image](https://github.com/user-attachments/assets/e09e7ea7-c935-4042-aff3-567959bfdfd7)
+
+
 
 
 
