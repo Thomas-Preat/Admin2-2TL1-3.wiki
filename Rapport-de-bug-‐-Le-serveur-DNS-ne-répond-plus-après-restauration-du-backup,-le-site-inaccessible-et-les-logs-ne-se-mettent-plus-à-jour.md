@@ -1,4 +1,4 @@
--- Ceci n'est pas le définitif ( voir wiki troubleshooting_final )
+-- Ceci n'est pas le définitif ( voir wiki Rapport de bug 2 )
 -- Les fichiers utilisés sont ceux sur le main
 # 1 Le problème
 
