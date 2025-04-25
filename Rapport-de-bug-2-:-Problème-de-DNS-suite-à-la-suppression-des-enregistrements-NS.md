@@ -66,7 +66,9 @@ Pour valider le bon fonctionnement du DNS, nous utiliserons l'outil ```dig``` po
 ![image](https://github.com/user-attachments/assets/da34b68c-b8c9-44a8-88f3-19a6275a4f80)
 ![image](https://github.com/user-attachments/assets/51414d7e-414d-49b4-98f4-786b3376b150)
 
-Ensuite, nous vérifions les logs du système
+Ensuite, nous vérifions les logs dns avec ```docker logs dns``` 
+![image](https://github.com/user-attachments/assets/ac6df0c5-254e-45bb-8e58-4b88213bf9bb)
+
 
 
 
