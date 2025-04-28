@@ -1,20 +1,22 @@
 # Identifications des biens
 ## Biens Physiques
-* hôte Docker : VPS OVH cloud de Tristan qu’on utilise principalement et deux autres VPS en cas de back-up .
-* Ordinateurs et laptops
-* Accès SSH (clés privées)
+* Serveurs VPS : principal hébergé chez OVH Cloud (Tristan), utilisé pour la production ; deux VPS supplémentaires disponibles pour la mise en place de solutions de secours (back-up)( Denis & Thomas )
+* Postes de travail : ordinateurs fixes et ordinateurs portables utilisés pour l'administration et la supervision du système.
+* Accès SSH : clés privées stockées sur les machines autorisées pour l'accès sécurisé aux serveurs.
 
 ## Biens Logiques
 * Certificats TLS/SSL : Let's Encrypt couvrant ```*.l1-3.ephec-ti.be```
 * Base de donné MariaDb
-* Dossier et fichiers :
-     * Configuration DNS (fichier zone, config bind9,..)
-     * Configuration WEB(certificat TLS,base de données,..)
-     * Configuration mail(Postfix,liste de spam,SpamAssasin, ..)
+* Configurations et fichiers de service :
+     * Configuration DNS : fichiers de zones et configurations du service BIND9.
+     * Configuration Web : gestion des certificats TLS/SSL, configurations applicatives, accès à la base de données.
+     * Configuration Mail : paramétrages du service de messagerie (Postfix, filtres anti-spam, SpamAssassin, listes noires/blanches, etc.).
 
 ## Biens immatériels
-* Accès au VPS par donnés confidentielles
-* Disponibilité des services (comme DNS ,Mail , ..)
+* Accès sécurisé au VPS : gestion des données confidentielles nécessaires à l'administration (mots de passe, clés SSH, secrets applicatifs).
+* Disponibilité des services : maintien en conditions opérationnelles des services critiques tels que DNS, mail et hébergement web.
+
+
 * Réputation de l’organisation (domaine ephec)
 
 # Schéma réseau
@@ -50,36 +52,52 @@ Tableau basé sur la CIA (Confidentiality, Integrity, Availability)
 ## Mise en oeuvre de contre-mesures
 * Contre-mesures organisationnelles (personnes) :
      * Formation & sensibilisation; S’informer sur l’accès aux mots de passe et les potentilles erreurs et les risques si les mots de passe sont partagés
+
 * Contre-mesures physiques:
-     * Mots de passes et clés SSH déposés dans un endroit physique bien sécurisé sans accès public
+     * Stockage sécurisé des mots de passe et des clés SSH dans un endroit physique protégé, inaccessible au public et réservé aux personnes autorisées.
+
 * Contre-mesures techniques :
-     * Set up des SPF /DKIM/DMARC
-     * Activer le SpamAssassin
-     * Set up de DNSSEC
-     * Sécurisation d’HTTP et obtention du certificat
-     * Configurer des limites (comme « rate-limit », « max_requests », etc.)
-     * Dans le docker avoir le « restart :always »
-     * Chiffrement TLS
-     * Back-up des configurations et de la DB
+     * Mise en place des protocoles SPF, DKIM et DMARC pour sécuriser l'envoi des e-mails et protéger contre l'usurpation d'identité.
+     * Activation du filtre anti-spam SpamAssassin pour réduire le risque de spam et d'attaques par messagerie.
+     * Déploiement du DNSSEC pour sécuriser les réponses DNS et prévenir les attaques d'empoisonnement de cache.
+     * Sécurisation des accès HTTP en forçant le HTTPS et en obtenant un certificat TLS/SSL valide (Let's Encrypt).
+     * Configurer des limites (comme ```rate-limit```, ```max_requests ```, etc.)
+     * Utilisation du paramètre ```restart: always``` dans Docker Compose pour garantir la relance automatique des conteneurs en cas de panne.
+     * Chiffrement des communications via TLS pour protéger la confidentialité et l'intégrité des échanges
+     * Mise en place de procédures de sauvegarde régulières pour les fichiers de configuration et la base de données MariaDB, afin de garantir la disponibilité et la reprise rapide en cas d'incident.
 
 # Gestion des risques résiduels et procédures de détection / réaction / récupération
 ## Risques Résiduels
-Après avoir pris les contre-mesures citées, nous sommes encore sensibles à des attaques.
+Malgré la mise en œuvre des contre-mesures identifiées, certains risques persistent, notamment face à des attaques sophistiquées, des erreurs humaines ou des vulnérabilités inconnues.
 
 ## Procédures de détection :
-* Utilisation des outils pour reconnaitre les spam
-* Utilisation de fail2ban
-* Vérifier les logs
+* Mise en place d'outils d'analyse pour détecter les spams et les activités anormales sur le service de messagerie.
+* Utilisation de Fail2Ban pour détecter et bloquer les tentatives d'intrusion par force brute sur SSH, SMTP, et autres services critiques.
+* Analyse régulière des logs des services (web, mail, DNS, base de données, système) afin d'identifier rapidement des comportements suspects ou des anomalies.
 
 ## Réaction et Récupération
-Trouver les endroits compromis et utilisation des back-ups
+* Identification rapide des ressources compromises à l'aide des journaux système et des outils de surveillance.
+* Isolement des services ou des conteneurs affectés pour limiter la propagation.
+* Restauration des services critiques en utilisant les sauvegardes (back-ups) disponibles, en suivant les procédures de reprise d'activité documentées.
 
 ## Amélioration continue
-* Vérification de fonctionnement chaque jour
-* Mise à jour régulière
-* Vérification des logs de temps en temps
+
+* Vérification quotidienne de l'état de fonctionnement des services critiques.
+* Application régulière des mises à jour de sécurité (système d'exploitation, logiciels, services).
+* Analyse périodique des journaux (logs) pour anticiper d'éventuelles défaillances ou intrusions.
+* Adaptation régulière des procédures de sécurité en fonction des nouvelles menaces et des retours d'expérience.
 
 
+
+
+
+
+
+
+
+
+
+> Rapport partiellement reformulé à l'aide de chatGPT
 
 
 
