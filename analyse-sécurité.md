@@ -21,7 +21,7 @@
 
 # Schéma réseau
 
-![Screenshot_20250428_124249_touchnotes (1)](https://github.com/user-attachments/assets/0fb042ea-489c-4dae-8b0f-843f44f1fab1)
+![Screenshot_20250428_140024_touchnotes](https://github.com/user-attachments/assets/1555df42-8ab2-40f7-aac1-773f3ec7a226)
 
 
 # Vulnérabilités et menaces
