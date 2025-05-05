@@ -28,13 +28,52 @@ Nous vérifions que l'image à bien été pousée depuis le VPS de Denis en fais
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
 
+Le swarm sera mis en place sur deux vps, Le vps de Tristan ( sera eppellé vTris dans le rapport ) sera le manager et celui de Denis (vDenis) sera un worker. Nous avons mis en place un service web-swarm basé sur une image Nginx personnalisée stockée sur DockerHub.
+
+Sur vTris, nous executons la commande ```docker swarm init``` pour initialiser le cluster swarm. cette commande génère un token de join. Sur vDenis la commande ```docker swarm join --token <token_fournit_par_vTris> <ip_vTris>:2377``` permet de s'identifier en tant que worker. Pour vérifier le bon fonctionnement de ses commandes, il faut taper la commande ```docker node ls``` sur Vtris. Cetet commande renvoie bien deux noeuds. 
+
+![Capture d'écran 2025-05-05 182351](https://github.com/user-attachments/assets/97e81b56-a917-4432-88b2-759b8b3b856b)
+
+Pour déployer le service web-swarm, nous entrons la commande suivante sur vTris: ```docker service create --name web-swarm -p 8080:80 --replicas 2 tvalcke/nginx-custom:1.0 ```. Le service est déployé avec deux replicas sur le cluster et nous notons que les containers sont répartis automatiquement entre vTris et vDenis
+
+Nous pouvons en conclure que swarm distribue automatiquement les containers entre les noeuds disponibles
+
+Pour le scaling, nous entrons la commande ```docker service scale web-swarm=3```. Un troisième container est lancé automatiquement et la charge de travail est toujours répartie automatiquement. 
+
+Nous mettons ensuite à jour le service avec une nouvelle page HTML et on la push sur Docker Hub avec les commandes suivantes:
+```bash
+docker build -t tvalcke/nginx-custom:2.0 .
+docker push tvalcke/nginx-custom:2.0
+
+docker service update --image tvalcke/nginx-custom:2.0 web-swarm
+```
+Swarm met à jour les containers un à un
+
+![Capture d'écran 2025-05-05 182843](https://github.com/user-attachments/assets/40db7ddf-6e1e-40a0-982c-37f81e8f9be9)
+
+Pour finir, la résilience, sur vdenis nous entrons la commande ```sudo systemctl stop docker```. Nous observons que Swarm détecte la perte du noeud et redéploie les containers manquants sur un autre noeud actif, ici vTris. Nous pouvons observer ça avec la commande ```docker service ps web-swarm```. Docker Swarm garantit la haute disponibilité du service même en cas de panne d’un des noeuds.
+
+![image](https://github.com/user-attachments/assets/9ebd9e74-21b5-43ad-b619-e9aacb7c7761)
+
+
 ## Réponses aux questions
 
 - Comment changer le type d'un node? 
+Le type ne peut être changé que depuis le manager. Pour passer de worker à manager, on utilise la commande ```docker node promote <nom_du_node>``` et pour passer de manager en worker on utilise ```docker node demote <nom_du_node>```
+
 - Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ? 
+     * docker node ls (voir qui est dans le cluster)
+     * docker node inspect (voir les containers et statuts d’un nœud)
+     * docker node promote/demote (changer les rôles)
+
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+Avec la commande ```docker service ps <nom_service>```, celle-ci affiche les réplicas, leurs états, leur noeud d'exécution et leur ID de container
+
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+Le port est ouvert sur tous les noeuds grâce au routage interne même si le container n'y tourne pas.
+
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+Swarm détecte que le noeud est indisponible, si un container tournait dessu il est automatiquement relancé sur un autre noeud. On peut stopper un noeud avec ```sudo systemctl stop docker```
 
 # 3. DNS Round robin
 
