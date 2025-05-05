@@ -10,9 +10,18 @@ docker run -d -p 8080:80 tvalcke/nginx-custom:1.0
 curl http://localhost:8080
 ```
 
-Pour vérifier que cela fonctionne bien, nous vérifions le site dans le navigateur, celui-ci s'affiche bien
+Pour vérifier que cela fonctionne bien, nous vérifions le site dans le navigateur et nous faisons un ```curl``` depuis une autre machine, celui-ci s'affiche bien
 
 ![Capture d'écran 2025-05-05 171007](https://github.com/user-attachments/assets/219864ec-6d4d-46f8-a3a8-9178c85deef8)
+
+![image](https://github.com/user-attachments/assets/c420cdc7-70f8-4690-82d4-e0bb175bc8ff)
+
+
+La prochaine étape consiste à pousser notre image sur docker Hub. Il faut se connecter depuis le vps avec la commande ```docker login -u tvalcke``` puis pousser l'image avec la commande ```docker push tvalcke/nginx-custom:1.0 ```
+
+Nous vérifions que l'image à bien été pousée depuis le VPS de Denis en faisant un ```pull``` de l'image puis un ```curl```
+
+![Capture d'écran 2025-05-05 171830](https://github.com/user-attachments/assets/72e1cf43-6295-470c-92c9-c3c3bec44fbb)
 
 
 # 2. Mise en place de votre Swarm
