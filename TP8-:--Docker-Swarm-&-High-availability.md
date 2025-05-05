@@ -59,20 +59,25 @@ Pour finir, la résilience, sur vdenis nous entrons la commande ```sudo systemct
 ## Réponses aux questions
 
 - Comment changer le type d'un node? 
+
 Le type ne peut être changé que depuis le manager. Pour passer de worker à manager, on utilise la commande ```docker node promote <nom_du_node>``` et pour passer de manager en worker on utilise ```docker node demote <nom_du_node>```
 
 - Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ? 
+
      * docker node ls (voir qui est dans le cluster)
      * docker node inspect (voir les containers et statuts d’un nœud)
      * docker node promote/demote (changer les rôles)
 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+
 Avec la commande ```docker service ps <nom_service>```, celle-ci affiche les réplicas, leurs états, leur noeud d'exécution et leur ID de container
 
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+
 Le port est ouvert sur tous les noeuds grâce au routage interne même si le container n'y tourne pas.
 
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+
 Swarm détecte que le noeud est indisponible, si un container tournait dessu il est automatiquement relancé sur un autre noeud. On peut stopper un noeud avec ```sudo systemctl stop docker```
 
 # 3. DNS Round robin
