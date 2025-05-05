@@ -84,6 +84,18 @@ Swarm détecte que le noeud est indisponible, si un container tournait dessu il 
 
 Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
 
+Le but ici est de permettre à notre nom de domaine de renvoyer vers plusieurs adresses IP pour répartir la charge et/ou assurer une redondance via DNS Round Robin
+
+Ici nous travaillons sur vTris.
+
+Nous éditons le fichier de zone pour y ajouter deux ressources record web - un sur l'ip du vTris et un sur l'ip du vdenis : ( il faudrta ensuite recharger la zone )
+``` bash
+web    IN A    54.36.183.216    ; IP de vTris (manager)
+web    IN A    54.36.181.106     ; IP de vDenis (worker)
+```
+Nous vérifions le bon fonctionnement avec un ```dig``` depuis une machine extérieure:
+
+
 # 4. Pour aller plus loin
 
 Documentez vos recherches, manipulations et conclusions sur les trois points d'approfondissement proposés si vous les avez réalisés.  
