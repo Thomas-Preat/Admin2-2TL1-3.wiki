@@ -95,6 +95,7 @@ web    IN A    54.36.181.106     ; IP de vDenis (worker)
 ```
 Nous vérifions le bon fonctionnement avec un ```dig``` depuis une machine extérieure:
 
+![image](https://github.com/user-attachments/assets/0d21740d-ff1a-441e-9f9d-f5de1bb2d518)
 
 # 4. Pour aller plus loin
 
