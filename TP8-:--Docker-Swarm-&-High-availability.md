@@ -1,6 +1,19 @@
 # 1.  Publier une image Docker sur dockerHub
 
-Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement. 
+Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement.
+
+Notre structure actuelle est composée de 3 dossiers: ```dns```, ```mail``` et ```web```. Nous ajoutons à présent un nouveau dossier nommé ```swarm8```, qui contiendra deux fichiers : une page```HTML``` et un ```Dockerfile```. Une fois cesfichiers créés, nous construisons l'image avec cette commande : ```docker build -t tvalcke/nginx-custom:1.0 .```. tvalcke étant le nom de compte Docker Hub de Tristan. 
+Nous testons ensuite l’image localement avec les commandes ci-dessous :
+
+```bash
+docker run -d -p 8080:80 tvalcke/nginx-custom:1.0
+curl http://localhost:8080
+```
+
+Pour vérifier que cela fonctionne bien, nous vérifions le site dans le navigateur, celui-ci s'affiche bien
+
+![Capture d'écran 2025-05-05 171007](https://github.com/user-attachments/assets/219864ec-6d4d-46f8-a3a8-9178c85deef8)
+
 
 # 2. Mise en place de votre Swarm
 
