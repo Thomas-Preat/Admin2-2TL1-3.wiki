@@ -20,13 +20,30 @@ Une fois ces fichiers transférés sur le VPS et les services correctement déma
 
 # Analyse du problème
 
-Pour analyser le problème nous avons utilisé les outils ```dig``` et ```nslookup```. Nous avons également vérifié les logs du dns ( ceux*ci ne se mettent simplement plus à jour ) et fait un ```checkzone```
+Pour analyser le problème nous avons utilisé les outils ```dig``` et ```nslookup```. Nous avons également vérifié les logs du dns ( ceux-ci ne se mettent simplement plus à jour ) et fait un ```checkzone```
 
 * DIG
 
 ![image](https://github.com/user-attachments/assets/54abbcdc-e431-434b-94b8-5688c32d99fa)
 
 La commande ```dig``` montre une erreur DNS de type **SERVFAIL**, indiquant que le domaine ```l1-3.ephec-ti.be``` n’a pas pu être résolu car aucune autorité DNS n’est joignable ou valide pour ce sous-domaine.
+
+* NSLOOKUP
+
+```bash
+tris@TrisPad:~$ nslookup l1-3.ephec-ti.be
+;; connection timed out; no servers could be reached
+```
+La commande nslookup nous renvoie également un erreur, il ne trouve pas le serveur
+
+* CHECKZONE
+```bash
+shared# named-checkzone l1-3.ephec-ti.be dns/configFile/l1-3.zone
+zone l1-3.ephec-ti.be/IN: has no NS records
+zone l1-3.ephec-ti.be/IN: not loaded due to errors.
+```
+
+Le checkzone nous permet de mettre le doigt sur le problème, il indique qu'il n'y a pas d'enregistrement ns dans notre fichier de zone
 
 # Explication du problème
 
