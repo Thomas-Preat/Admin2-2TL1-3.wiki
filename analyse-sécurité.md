@@ -23,6 +23,17 @@
 
 ![Screenshot_20250428_140024_touchnotes](https://github.com/user-attachments/assets/1555df42-8ab2-40f7-aac1-773f3ec7a226)
 
+Le VPS héberge plusieurs services grâce à Docker. Tous les services tournent sur dans des containers ce qui nous permet d'isoler les différentes parties de l'infrastucture. 
+
+Un pare-feu filtre les connexions entrantes.
+
+NGINX est le point d'entrée principal, il reçoit les requêtes HTTP et HTTPS qui viennent d'internet et les redirigent vers le bon service.
+
+PHP est placé en dmz, il gère tout ce qui est logique du site, ce service communique avec la DB qui ,elle, est volontairement isolée et accessible uniquement par le conrainer PHP pour éviter tout contact avec l'extérieur - piratage ou fuite de données.
+
+Le serveur DNS s'occupe quand à lui de traduire les noms de domaine en adresses IP. Le container mail permet d'envoyer et de recevoir des mails.
+
+Le fait que chaque service soit dans son propre réseau Docker nous permet d'avoir une bonne isloation donc plus de sécurité et une organisation propre et structurée
 
 # Vulnérabilités et menaces
 
