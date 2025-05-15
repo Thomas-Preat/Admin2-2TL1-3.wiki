@@ -20,7 +20,7 @@ Une fois ces fichiers transférés sur le VPS et les services correctement déma
 
 # Analyse du problème
 
-Pour analyser le problème nous avons utilisé les outils ```dig``` et ```nslookup```. Nous avons également vérifié les logs du dns et fait un ```checkzone```
+Pour analyser le problème nous avons utilisé les outils ```dig``` et ```nslookup```. Nous avons également vérifié les logs du dns ( ceux*ci ne se mettent simplement plus à jour ) et fait un ```checkzone```
 
 * DIG
 
