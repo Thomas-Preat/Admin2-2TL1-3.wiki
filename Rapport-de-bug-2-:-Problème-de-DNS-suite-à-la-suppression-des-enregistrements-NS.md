@@ -45,6 +45,8 @@ zone l1-3.ephec-ti.be/IN: not loaded due to errors.
 
 Le checkzone nous permet de mettre le doigt sur le problème, il indique qu'il n'y a pas d'enregistrement ns dans notre fichier de zone
 
+> malheureusement avec l'avancée des tp, nous ne sommes pas en mesure de capturer la trace wireshark correspondante à ce bug. Une trace montrant que le bug est résolu se trouve en toute fin de rapport
+
 # Explication du problème
 
 Les enregistrements NS sont essentiels dans un fichier de zone DNS. Ils indiquent quels serveurs sont autoritaires pour cette zone. Sans ces entrées, la zone n’est pas valide selon la RFC 1035, même si le service Bind9 peut démarrer. Cela entraîne :
@@ -95,6 +97,7 @@ Ensuite, nous vérifions les logs dns avec ```docker logs dns```
 La capture wireshark montre que tout fonctionne
 ![image](https://github.com/user-attachments/assets/e09e7ea7-c935-4042-aff3-567959bfdfd7)
 
+Cette trace Wireshark montre une conversation entre 54.36.183.216 et 193.190.65.64. Le premier envoie des données par morceaux, et le second répond "OK, reçu !". Puis, à son tour, le deuxième ordinateur envoie des données, et le premier confirme la réception. Tout se déroule sans erreur, c’est la preuve que la connexion fonctionne bien !
 
 
 
