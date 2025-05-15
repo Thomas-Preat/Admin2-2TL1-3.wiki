@@ -22,6 +22,12 @@ Une fois ces fichiers transférés sur le VPS et les services correctement déma
 
 Pour analyser le problème nous avons utilisé les outils ```dig``` et ```nslookup```. Nous avons également vérifié les logs du dns et fait un ```checkzone```
 
+* DIG
+
+![image](https://github.com/user-attachments/assets/54abbcdc-e431-434b-94b8-5688c32d99fa)
+
+La commande ```dig``` montre une erreur DNS de type **SERVFAIL**, indiquant que le domaine ```l1-3.ephec-ti.be``` n’a pas pu être résolu car aucune autorité DNS n’est joignable ou valide pour ce sous-domaine.
+
 # Explication du problème
 
 Les enregistrements NS sont essentiels dans un fichier de zone DNS. Ils indiquent quels serveurs sont autoritaires pour cette zone. Sans ces entrées, la zone n’est pas valide selon la RFC 1035, même si le service Bind9 peut démarrer. Cela entraîne :
