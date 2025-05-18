@@ -44,8 +44,21 @@ L’augmentation du nombre de réplicas a permis une amélioration notable des p
 # 2. Mise en place d'une cache
 
 - Documentez la mise en place du service Redis
+
+Pour mettre en place redis, nous ajoutons les lignes suivantes dans le fichier compose:
+```bash
+  redis:
+    image: redis:8.0.0
+    ports:
+      - "6379:6379"
+```
+
+Ensuite nous modifions le fichier ```main.py``` pour importer redis avec ```import redis``` et nous décommentons la ligne ```redis_db = redis.Redis(host='redis', port=6379, db=0)```. Pour finir nous modifions la fonction ```get last product``` pour qu'elle utilise redis.
+
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
+
+Les performances montrent que lorsque le produit n'est pas encore dans la cache le temps de réponse est de 15 sec. Lorsque le dernier produit est dans la cache, le temps diminue drastiquement et passe en dessous d'une seconde
 
 ```bash
 shared@vps-a2074ec9:~$ time wget http://vps-a2074ec9.vps.ovh.net/api/products/last
@@ -73,9 +86,21 @@ sys     0m0.003s
 ```
 
 # 3. CDN
+Cette partie nécéssite de partager des données personnelles et nous ne préférons pas la mettre en place mais nous complèteront le wiki de manière théorique à l'aide du tp et de quelques recherches 
 
 - Documentez la mise en oeuvre du CDN dans le service Web
+
+N'ayant pas accès à la gestion du sous-domaine principal il faudrait utiliser un enregistrement CNAME pour rediriger les ressources staiques vers un CDN. Cette solution permettrait d’externaliser la diffusion des contenus lourds, comme les images ou fichiers CSS/JS, via un fournisseur spécialisé.
+
+Le processus commencerait par la création d’un compte chez Gcore et la configuration d’une ressource CDN dédiée à l’accélération des contenus statiques uniquement. Nous définirions un nom de domaine personnalisé qui servirait d’alias.
+
+Dans la zone DNS, un enregistrement CNAME serait alors ajouté pour pointer vers l’adresse fournie par Gcore (une URL spécifique au CDN). Ce paramétrage permettrait aux requêtes concernant les ressources statiques d’être automatiquement redirigées vers le CDN.
+
+
 - Documentez les mesures de performances obtenues après cette modification. 
+
+Sans expérimentation pratique, il est difficile de fournir des mesures précises. Cependant, l’usage d’un CDN devrait, en théorie, réduire les temps de chargement des ressources statiques pour les utilisateurs finaux en rapprochant ces contenus géographiquement. Cela allègerait également la charge sur le serveur principal, améliorant ainsi la réactivité globale du service web.
+
 - Analysez les résultats obtenus.  
 # 4. Database
 
