@@ -28,8 +28,18 @@ Avec un seul serveur nos performances étaient limitées, malheureusement nous n
 
 #### Questions 
 >1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
+
+L’augmentation du nombre de réplicas a permis une amélioration notable des performances. Par exemple, le temps de réponse moyen est bien inférieur avec 5 réplicas qu'avec un seul
+
+* La latence du sleep ne se résoud pas en augmentant le nombre de réplicas car celle-ci est liée au code
+
+* La 'saturation' du reverse-proxy semble diminuer avec le nombre de réplicas
+
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database))
 
+* Healthchecks - Mettre en place des vérifications régulières de l’état de l’API permet de s’assurer que seules les instances qui fonctionnent bien reçoivent du trafic. Ça évite que des conteneurs en panne ralentissent tout le service.
+
+* Placement constraints : En définissant où les services doivent tourner, on peut par exemple réserver un nœud uniquement pour la base de données. Ça évite qu’elle soit en concurrence avec d’autres services 'gourmands', ce qui améliore ses performances.
 
 # 2. Mise en place d'une cache
 
