@@ -106,6 +106,18 @@ Sans expérimentation pratique, il est difficile de fournir des mesures précise
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
 
-
-Par exemple celle ci:
-<img src="../img/woody_cqrs.png" width="700" />
+1. Redondance des bases de données
+La redondance consiste à dupliquer la base de données sur plusieurs serveurs. les requêtes pourront alorss être réparties entre ces différentes copies pour alléger le travail d'une seule db.
+* avantages : 
+    * Répartition de la charge
+    * Meilleure disponibilité 
+* inconvénients
+    * complexité dans la gestion de la synchronisation des serveurs 
+   
+2. Optimisation des requêtes et des index
+Le principe est de revoir la structure et les requêtes SQL pour les rendre plus efficaces
+* avantages : 
+    * Amélioration du temps de réponse
+    * Réduction de la charge serveur en diminuant le coût des requêtes.
+* inconvénients
+    * Besoin de bonnes connnaissances en db et sql au risque de faire l'effet inverse 
