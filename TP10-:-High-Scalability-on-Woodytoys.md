@@ -42,4 +42,13 @@ Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer 
 
  - Documentez comment vous avez protégé votre API contre une utilisation abusive. 
  - Expliquez votre procédure de validation de votre API Gateway. 
+
+dans default.conf du reverse proxy nous avons ajouter ces lignes : 
+
+```bash
+limit_req_zone $binary_remote_addr zone=gateway:1m rate=2r/s;
+
+limit_req zone=gateway;
+limit_req_status 429;
+```
  
