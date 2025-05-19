@@ -4,7 +4,31 @@ Expliquez comment vous avez divisé votre infrastructure en différents micro-se
 - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
 - Qu'avez-vous changé dans votre configuration nginx? 
 
+Nous avons séparél'infrastructure monolithique de base en 3 services flask distincts : products pour la gestion des produits, orders pour les commandes et misc pour les autres opérations. Cela permet une meilleure séparation des responsabilités. L'api misc n'a pas besoin d'accès à la db
+
 ![Screenshot_20250519_134634_touchnotes](https://github.com/user-attachments/assets/1b643121-a0e1-4a09-9dda-c04d6de87ebc)
+
+Pour passer à une architecture en microservices, nous avons dû adapter notre fichier docker-compose.yml afin de définir trois services distincts correspondant aux différentes parties de l’API. Chaque service dispose désormais de son propre répertoire, contenant un Dockerfile spécifique et uniquement les éléments nécessaires à son fonctionnement. Le code source initial a été réorganisé de manière à isoler les fonctionnalités dans les conteneurs appropriés, garantissant ainsi une séparation claire et un fonctionnement autonome de chaque service.
+
+Une fois la refonte de l’API réalisée, nous avons ajusté la configuration du reverse proxy Nginx pour router les requêtes entrantes vers les conteneurs appropriés. Selon le type de requête (produits, commandes ou autres), le proxy redirige vers le service correspondant (products, orders ou misc), assurant ainsi une distribution cohérente du trafic entre les différents microservices.
+
+```bash
+location /api/products {
+    proxy_pass http://products:5000;
+    proxy_pass_request_headers on;
+  }
+
+  location ~ ^/api/orders {
+    proxy_pass http://orders:5000;
+  }
+
+  location /api {
+    proxy_pass http://misc:5000;
+  }
+```
+
+Nous modifions le fichier default.conf dans le resverse proxy pour la location, ce qui permet de rediriger les requêtes
+
 
 
 
