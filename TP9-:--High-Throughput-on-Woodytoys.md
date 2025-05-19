@@ -61,28 +61,39 @@ Ensuite nous modifions le fichier ```main.py``` pour importer redis avec ```impo
 Les performances montrent que lorsque le produit n'est pas encore dans la cache le temps de réponse est de 15 sec. Lorsque le dernier produit est dans la cache, le temps diminue drastiquement et passe en dessous d'une seconde
 
 ```bash
-shared@vps-a2074ec9:~$ time wget http://vps-a2074ec9.vps.ovh.net/api/products/last
---2025-05-18 17:14:19--  http://vps-a2074ec9.vps.ovh.net/api/products/last
-Resolving vps-a2074ec9.vps.ovh.net (vps-a2074ec9.vps.ovh.net)... 127.0.1.1
-Connecting to vps-a2074ec9.vps.ovh.net (vps-a2074ec9.vps.ovh.net)|127.0.1.1|:80... connected.
+--2025-05-19 09:14:32--  http://l1-3.ephec-ti.be/api/products/last
+Resolving l1-3.ephec-ti.be (l1-3.ephec-ti.be)... 54.36.183.216
+Connecting to l1-3.ephec-ti.be (l1-3.ephec-ti.be)|54.36.183.216|:80... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 61 [text/html]
+Length: 98 [application/json]
 Saving to: ‘last’
 
-last                                           100%[===================================================================================================>]      61  --.-KB/s    in 0s
+last                    100%[=============================>]      98  --.-KB/s    in 0s      
 
-2025-05-18 17:14:35 (3.89 MB/s) - ‘last’ saved [61/61]
+2025-05-19 09:14:47 (8.55 MB/s) - ‘last’ saved [98/98]
 
 
-real    0m15.098s
-user    0m0.011s
-sys     0m0.000s
+real    0m15.125s
+user    0m0.004s
+sys    0m0.005s
 ```
 
 ```bash
-real    0m0.098s
-user    0m0.006s
-sys     0m0.003s
+--2025-05-19 09:14:49--  http://l1-3.ephec-ti.be/api/products/last
+Resolving l1-3.ephec-ti.be (l1-3.ephec-ti.be)... 54.36.183.216
+Connecting to l1-3.ephec-ti.be (l1-3.ephec-ti.be)|54.36.183.216|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 101 [application/json]
+Saving to: ‘last.1’
+
+last.1                  100%[=============================>]     101  --.-KB/s    in 0s      
+
+2025-05-19 09:14:49 (8.90 MB/s) - ‘last.1’ saved [101/101]
+
+
+real    0m0.019s
+user    0m0.000s
+sys    0m0.008s
 ```
 
 # 3. CDN
