@@ -4,6 +4,9 @@ Expliquez comment vous avez divisé votre infrastructure en différents micro-se
 - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
 - Qu'avez-vous changé dans votre configuration nginx? 
 
+![Screenshot_20250519_134634_touchnotes](https://github.com/user-attachments/assets/1b643121-a0e1-4a09-9dda-c04d6de87ebc)
+
+
 
 # 2. Communication Asynchrone
 
