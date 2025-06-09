@@ -52,4 +52,7 @@ limit_req_zone $binary_remote_addr zone=gateway:1m rate=2r/s;
 limit_req zone=gateway;
 limit_req_status 429;
 ```
+
+
+La commande ```for i in {1..30}; do curl -o /dev/null -s -w "%{http_code}\n" http://l1-3.ephec-ti.be:8081/api/ping; done``` Nous permet de vérifier le bon fonctionnement de l'API gateway, celle ci nous envoie une fois le code ```200``` qu iindique OK, ensuite, le code ```429``` nous est renvoyé en boucle. Le code d'état ```429``` en HTTP est renvoyé lorsque le nombre de requête est trop élevé dans un court laps de temps. Nous en concluons que la limitation de débit est bien configurée
  
