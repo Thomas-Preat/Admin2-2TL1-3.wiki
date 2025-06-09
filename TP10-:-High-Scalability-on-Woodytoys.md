@@ -40,7 +40,26 @@ Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer 
 
 ![Screenshot_20250609_212445_TouchNotes](https://github.com/user-attachments/assets/c001dcc9-b01b-49ea-8d0a-f75d71c396bb)
 
+La messagerie a été mise en place de la manière suivante : lors de la création d'une commande dans le fichier ```orders_api/main.py```, la fonction ```create_order()``` envoie un message contenant l'identifiant et le nom du produit.
 
+Ce message est ensuite reçu par un worker, défini dans ```rabbitmq/main.py```. Ce dernier affiche le message dans la console et appelle la fonction ```process_order()``` de manière asynchrone, ce qui permet de traiter les commandes sans bloquer l'application principale.
+
+Deux nouveaux conteneurs ont été ajoutés à l'infrastructure :
+ 
+L’image officielle```rabbitmq:management```, qui permet de gérer RabbitMQ via une interface web.
+
+Un conteneur worker Python, chargé d’écouter la file et de traiter les messages.
+
+RabbitMQ joue ici un rôle central en assurant la communication asynchrone entre ```orders_api``` et le worker.
+
+Pour constater l'amélioration des performances, nous avons utilisé la commande suivante :
+
+```bash
+time wget l1-3.ephec-ti.be:8081/api/order/do
+```
+Cette commande, lancée sur une API exposée, montre une réduction significative du temps de traitement. Le temps de réponse est passé de plusieurs secondes à quelques dixièmes de secondes, démontrant l'efficacité de la gestion asynchrone des commandes.
+
+Malheureusement, en raison d'une défaillance des VPS, nous ne disposons pas des captures d'écran ni des mesures exactes prises pendant la réalisation du TP.
 
 # 3. API Gateway
 
