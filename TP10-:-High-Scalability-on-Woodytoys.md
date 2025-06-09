@@ -38,6 +38,9 @@ Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets 
 
 Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
 
+![Screenshot_20250609_212445_TouchNotes](https://github.com/user-attachments/assets/c001dcc9-b01b-49ea-8d0a-f75d71c396bb)
+
+
 
 # 3. API Gateway
 
