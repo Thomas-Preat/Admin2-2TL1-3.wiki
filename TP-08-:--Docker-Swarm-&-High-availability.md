@@ -1,3 +1,9 @@
+# Lien vers la video des TP 8 à 10
+
+[Cliquez ici pour acceder à la video](https://www.youtube.com/watch?v=VdseJhva9jM)
+
+N'oubliez pas de monter la qualite visuelle de la video sur youtube afin de lire plus facilement ce qui se trouve sur la capture d'écran
+
 # 1.  Publier une image Docker sur dockerHub
 
 Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement.
